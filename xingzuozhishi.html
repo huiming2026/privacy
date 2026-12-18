@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0720">
+<title>星座知势 · 隐私政策与法律条款</title>
+<style>
+  :root{
+    --bg0:#070417;
+    --bg1:#0b0720;
+    --bg2:#16103a;
+    --card:rgba(255,255,255,.045);
+    --card-strong:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.09);
+    --txt:#f2eeff;
+    --sub:#b6aed6;
+    --dim:#8d84b3;
+    --gold:#ffd87c;
+    --gold2:#f7b955;
+    --pink:#ff9ecf;
+    --violet:#a78bfa;
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg1);
+    color:var(--txt);
+    line-height:1.75;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 星空背景 */
+  .sky{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(124,58,237,.28), transparent 60%),
+      radial-gradient(900px 600px at 90% 0%, rgba(255,158,207,.10), transparent 55%),
+      radial-gradient(1000px 800px at 50% 110%, rgba(91,63,190,.22), transparent 60%),
+      linear-gradient(170deg,var(--bg2) 0%,var(--bg1) 45%,var(--bg0) 100%);
+  }
+  .stars,.stars2{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .stars{
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, rgba(255,255,255,.9) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 28% 42%, rgba(255,255,255,.65) 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 46% 12%, rgba(255,216,124,.85) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 63% 30%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 78% 16%, rgba(255,255,255,.85) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 88% 48%, rgba(255,158,207,.75) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 8% 66%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 78%, rgba(255,255,255,.8) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 72% 70%, rgba(255,255,255,.6) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 93% 86%, rgba(255,216,124,.7) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 54% 94%, rgba(255,255,255,.55) 50%, transparent 51%);
+    animation:twinkle 7s ease-in-out infinite alternate;
+  }
+  .stars2{
+    background-image:
+      radial-gradient(1px 1px at 18% 88%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 42% 58%, rgba(255,255,255,.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 50%, rgba(255,255,255,.35) 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 74%, rgba(255,255,255,.45) 50%, transparent 51%),
+      radial-gradient(1px 1px at 24% 30%, rgba(255,255,255,.3) 50%, transparent 51%);
+    animation:twinkle 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+
+  /* 阅读进度 */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--gold),var(--pink),var(--violet));
+    box-shadow:0 0 12px rgba(255,216,124,.55);transition:width .1s linear}
+
+  .wrap{max-width:920px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(16px,4vw,28px) 56px}
+
+  /* 头部品牌 */
+  header.brand{text-align:center;margin-bottom:clamp(26px,5vw,42px)}
+  .logo-ring{
+    width:96px;height:96px;margin:0 auto 18px;position:relative;
+    border-radius:26px;
+    background:linear-gradient(160deg,rgba(255,216,124,.35),rgba(167,139,250,.18));
+    padding:3px;
+    box-shadow:0 18px 46px rgba(80,40,180,.55),0 0 0 1px rgba(255,255,255,.08) inset;
+    animation:float 6s ease-in-out infinite;
+  }
+  .logo-ring::after{
+    content:"";position:absolute;inset:-14px;border-radius:36px;z-index:-1;
+    background:radial-gradient(circle,rgba(255,216,124,.28),transparent 70%);
+    filter:blur(6px);
+  }
+  .logo-ring img{width:100%;height:100%;object-fit:cover;border-radius:23px;display:block}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  h1{
+    font-size:clamp(26px,6vw,38px);font-weight:800;letter-spacing:.06em;
+    background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--pink) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub-title{color:var(--sub);font-size:clamp(12px,3vw,14px);letter-spacing:.22em;margin-top:6px}
+  .meta{
+    margin-top:16px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;
+    font-size:12.5px;color:var(--dim);
+  }
+  .meta b{color:var(--sub);font-weight:500}
+
+  /* 标签切换 */
+  .tabs{
+    position:sticky;top:10px;z-index:40;
+    display:flex;gap:4px;padding:6px;
+    background:rgba(20,14,48,.78);
+    border:1px solid var(--line);
+    border-radius:999px;
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 0 auto;position:relative;z-index:1;
+    border:0;background:transparent;color:var(--sub);
+    font-family:inherit;font-size:clamp(13px,3.4vw,15px);font-weight:600;
+    padding:11px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:color .25s;letter-spacing:.02em;
+  }
+  .tab:hover{color:var(--txt)}
+  .tab.active{color:#25123f}
+  .tabs-pill{
+    position:absolute;top:6px;bottom:6px;left:6px;width:0;border-radius:999px;
+    background:linear-gradient(105deg,var(--gold) 0%,#ffd9a0 45%,var(--pink) 100%);
+    box-shadow:0 6px 18px rgba(255,180,120,.35),0 0 0 1px rgba(255,255,255,.25) inset;
+    transition:transform .34s cubic-bezier(.34,1.3,.4,1),width .34s cubic-bezier(.34,1.3,.4,1);
+    z-index:0;pointer-events:none;
+  }
+
+  /* 页面 */
+  main{margin-top:26px}
+  .page{display:none}
+  .page.active{display:block;animation:enter .42s cubic-bezier(.22,.8,.28,1) both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(22px,4.6vw,36px);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+  }
+  .card + .card{margin-top:18px}
+  .lead{
+    font-size:14.5px;color:var(--sub);line-height:1.9;
+    padding:16px 18px;border-radius:14px;margin-bottom:8px;
+    background:linear-gradient(100deg,rgba(255,216,124,.10),rgba(167,139,250,.08));
+    border:1px solid rgba(255,216,124,.16);
+  }
+  .lead b{color:var(--gold);font-weight:600}
+
+  h2{
+    display:flex;align-items:center;gap:12px;
+    font-size:clamp(17px,4vw,20px);font-weight:700;letter-spacing:.02em;
+    margin:34px 0 12px;color:var(--txt);
+  }
+  h2:first-child{margin-top:0}
+  h2 .no{
+    flex:0 0 auto;display:grid;place-items:center;
+    width:28px;height:28px;border-radius:9px;
+    font-size:13px;font-weight:700;color:#2a1547;
+    background:linear-gradient(140deg,var(--gold),var(--pink));
+    box-shadow:0 4px 14px rgba(255,190,120,.25);
+  }
+  h3{font-size:15px;font-weight:600;color:var(--gold);margin:20px 0 6px;letter-spacing:.02em}
+  p{font-size:14.5px;color:var(--sub);margin:8px 0}
+  p strong{color:var(--txt);font-weight:600}
+  ul,ol{margin:10px 0 10px 4px;padding-left:20px}
+  li{font-size:14.5px;color:var(--sub);margin:8px 0;padding-left:2px}
+  li::marker{color:var(--gold2)}
+  a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,216,124,.35);transition:.2s}
+  a:hover{color:var(--pink);border-color:rgba(255,158,207,.5)}
+  .tagline{font-size:12px;color:var(--dim);letter-spacing:.14em;margin-top:6px}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:26px 0}
+  .note{
+    margin:16px 0;padding:14px 16px;border-radius:14px;font-size:13.5px;color:var(--sub);
+    background:rgba(167,139,250,.07);border-left:3px solid var(--violet);
+  }
+  .note.warn{background:rgba(255,158,207,.07);border-left-color:var(--pink)}
+  .note b{color:var(--txt)}
+
+  /* 订阅套餐 */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+  @media (max-width:560px){.plans{grid-template-columns:1fr}}
+  .plan{
+    position:relative;border-radius:18px;padding:20px 18px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    transition:transform .25s,border-color .25s,background .25s;
+  }
+  .plan:hover{transform:translateY(-3px);border-color:rgba(255,216,124,.35);background:rgba(255,255,255,.06)}
+  .plan .badge{
+    position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:#2a1547;background:linear-gradient(100deg,var(--gold),var(--pink));
+    padding:4px 10px;border-radius:999px;
+  }
+  .plan h4{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
+  .plan .desc{font-size:12.5px;color:var(--dim);min-height:20px}
+  .plan .price{margin-top:12px;display:flex;align-items:baseline;gap:5px}
+  .plan .price .num{
+    font-size:30px;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(100deg,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .plan .price .unit{font-size:12.5px;color:var(--sub)}
+  .plan .price .old{font-size:12px;color:var(--dim);text-decoration:line-through;margin-left:2px}
+
+  /* 权益 */
+  .benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  @media (max-width:480px){.benefits{grid-template-columns:1fr}}
+  .benefit{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-radius:13px;font-size:13.5px;color:var(--sub);
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);
+  }
+  .benefit .ic{
+    flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    color:var(--gold);font-size:13px;
+    background:linear-gradient(150deg,rgba(255,216,124,.22),rgba(255,158,207,.16));
+  }
+
+  /* 步骤 */
+  .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+  .steps li{
+    counter-increment:step;position:relative;padding:4px 0 4px 40px;margin:10px 0;
+  }
+  .steps li::before{
+    content:counter(step);position:absolute;left:0;top:2px;
+    width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+    font-size:12px;font-weight:700;color:var(--gold);
+    background:rgba(255,216,124,.12);border:1px solid rgba(255,216,124,.28);
+  }
+
+  /* 联系 */
+  .mail-card{
+    margin:20px 0;padding:26px 22px;text-align:center;border-radius:18px;
+    background:linear-gradient(145deg,rgba(255,216,124,.12),rgba(167,139,250,.09));
+    border:1px solid rgba(255,216,124,.22);
+  }
+  .mail-card .label{font-size:12px;letter-spacing:.22em;color:var(--dim)}
+  .mail-card a.mail{
+    display:inline-block;margin-top:8px;font-size:clamp(18px,4.6vw,24px);font-weight:800;
+    letter-spacing:.01em;border:0;
+    background:linear-gradient(100deg,var(--gold),var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    word-break:break-all;
+  }
+  .mail-card a.mail:hover{filter:brightness(1.12)}
+
+  details.faq{
+    border:1px solid var(--line);border-radius:14px;padding:0 16px;margin:10px 0;
+    background:rgba(255,255,255,.03);transition:background .2s;
+  }
+  details.faq[open]{background:rgba(255,255,255,.05)}
+  details.faq summary{
+    cursor:pointer;list-style:none;padding:14px 0;font-size:14.5px;font-weight:600;color:var(--txt);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--gold);font-size:20px;font-weight:300;transition:transform .25s}
+  details.faq[open] summary::after{transform:rotate(45deg)}
+  details.faq p{padding:0 0 14px;margin:0;font-size:13.8px}
+
+  /* 页脚 */
+  footer{
+    margin-top:40px;padding-top:26px;border-top:1px solid var(--line);
+    text-align:center;color:var(--dim);font-size:12.5px;line-height:2;
+  }
+  footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:12px}
+  footer .links button{
+    border:0;background:none;font-family:inherit;font-size:12.5px;color:var(--sub);
+    cursor:pointer;padding:2px 0;transition:color .2s;
+  }
+  footer .links button:hover{color:var(--gold)}
+  footer .copy{letter-spacing:.04em}
+
+  /* 页内返回顶部 */
+  .totop{
+    position:fixed;right:max(18px,calc((100vw - 920px)/2 - 56px));bottom:26px;z-index:45;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(20,14,48,.82);color:var(--gold);font-size:17px;cursor:pointer;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 26px rgba(0,0,0,.4);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  }
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{transform:translateY(-3px)}
+  @media (max-width:1024px){.totop{right:18px}}
+
+  ::selection{background:rgba(255,216,124,.3);color:#fff}
+  @media print{
+    .sky,.stars,.stars2,#progress,.tabs,.totop{display:none!important}
+    body{background:#fff;color:#111}
+    .card{border-color:#ddd;background:#fff;box-shadow:none}
+    .page{display:block!important}
+    p,li{color:#333}
+    h1{color:#111;-webkit-text-fill-color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="stars"></div>
+<div class="stars2"></div>
+<div id="progress"></div>
+
+<div class="wrap">
+  <header class="brand">
+    <div class="logo-ring"><img id="appLogo" src="" alt="星座知势 App 图标"></div>
+    <h1>星座知势</h1>
+    <div class="sub-title">XINGZUO ZHISHI</div>
+    <div class="meta">
+      <span>生效日期 <b>2026 年 12 月 19 日</b></span>
+      <span>更新日期 <b>2026 年 12 月 19 日</b></span>
+      <span>版本 <b>1.0</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="条款页面切换">
+    <div class="tabs-pill" id="pill"></div>
+    <button class="tab active" data-page="privacy">隐私政策</button>
+    <button class="tab" data-page="agreement">用户协议</button>
+    <button class="tab" data-page="subscription">订阅条款</button>
+    <button class="tab" data-page="contact">联系我们</button>
+  </nav>
+
+  <main>
+    <!-- ============ 隐私政策 ============ -->
+    <section class="page active" id="privacy">
+      <div class="card">
+        <div class="lead">
+          <b>星座知势</b>（英文名 XingZhiShi，Bundle ID：com.xingzhishi.app）由个人开发者独立开发与运营。我们非常重视你的隐私，本政策将说明在你使用本 App 的过程中，我们如何处理相关信息。
+        </div>
+
+        <h2><span class="no">1</span>我们收集哪些信息</h2>
+        <p>本 App <strong>无需注册账号、无需登录</strong>即可使用全部核心功能。我们<strong>不会收集</strong>你的姓名、手机号码、身份证号、精确地理位置、通讯录、相册、短信、麦克风、摄像头等个人敏感信息。</p>
+        <p>我们<strong>没有自建服务器</strong>，也不会将你的任何使用数据上传至我们或第三方的服务器。今日运势、塔罗占卜、星座配对、星座百科等内容均为内置内容，在无网络环境下同样可以正常使用。</p>
+
+        <h2><span class="no">2</span>仅保存在你设备本地的信息</h2>
+        <p>为了记住你的偏好、提供连续一致的使用体验，App 会将以下信息保存在你的 iPhone / iPad <strong>本地存储空间</strong>中（iOS 系统 UserDefaults）：</p>
+        <ul>
+          <li>你设置的<strong>默认星座</strong>，以及在星座列表中当前查看的星座；</li>
+          <li>「每日运势提醒」「塔罗音效」「深色星空主题」等功能的<strong>开关状态</strong>；</li>
+          <li>新用户 48 小时免费体验的<strong>开始时间</strong>，以及会员购买状态标记。</li>
+        </ul>
+        <p>上述信息<strong>仅存储在你的设备上，不会离开设备、不会被我们读取或共享</strong>。你可以随时在 App 的「我的」页面修改或关闭相关设置；卸载 App 即可彻底删除这些数据。</p>
+
+        <h2><span class="no">3</span>我们不会做的事</h2>
+        <ul>
+          <li>我们<strong>不会出售、出租、交易</strong>你的任何个人信息；</li>
+          <li>本 App 当前版本<strong>未接入第三方广告 SDK、统计 SDK 或用户画像服务</strong>；</li>
+          <li>我们<strong>不会</strong>将你的信息用于与本 App 功能无关的用途。</li>
+        </ul>
+
+        <h2><span class="no">4</span>系统权限说明</h2>
+        <p>当前版本<strong>不申请</strong>定位、通讯录、相册、麦克风、摄像头、蓝牙等敏感系统权限。若未来版本因新增功能确需申请某项权限，我们会在首次使用前通过系统弹窗向你说明用途，并在本政策中同步更新。</p>
+
+        <h2><span class="no">5</span>应用内购买与订阅</h2>
+        <p>如果你在 App 内购买会员（一次性购买 ¥198 永久会员，或连续订阅首月 ¥1、之后 ¥9/月），<strong>支付流程、订单管理与扣款均由 Apple App Store 完成</strong>。我们不会接触、存储你的银行卡号、支付账户等支付信息，仅能通过系统获知「是否已购买」的状态，用于为你解锁对应会员权益。</p>
+        <p>Apple 对支付信息的处理适用其自身隐私政策：<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">https://www.apple.com/legal/privacy/</a>。</p>
+
+        <h2><span class="no">6</span>第三方服务</h2>
+        <p>本 App 通过 Apple App Store 分发，并使用 iOS 系统能力（如本地存储、系统分享与文件预览）。除 Apple 提供的系统服务外，当前版本<strong>不包含其他第三方服务</strong>。</p>
+
+        <h2><span class="no">7</span>数据安全与保留</h2>
+        <p>由于数据仅保存在本地，其安全性依赖于 iOS 系统沙盒与应用加密机制。我们建议你为设备设置锁屏密码，并妥善保管设备。我们不存在服务器端的数据副本，因此<strong>卸载 App 或清除 App 数据即完成数据删除</strong>。</p>
+
+        <h2><span class="no">8</span>未成年人保护</h2>
+        <p>本 App 面向一般用户提供星座娱乐内容，不专门面向未满 14 周岁的儿童。我们不会主动收集儿童的个人信息。若你是未成年人，请在监护人指导下使用本 App；如监护人发现相关情况，可通过下方邮箱与我们联系，我们会及时处理。</p>
+
+        <h2><span class="no">9</span>你的权利</h2>
+        <ul>
+          <li><strong>访问与更正</strong>：在 App「我的」页面查看并修改默认星座与功能开关；</li>
+          <li><strong>删除</strong>：卸载 App 即可删除全部本地数据；</li>
+          <li><strong>撤回同意</strong>：停止使用本 App 即视为撤回同意。</li>
+        </ul>
+
+        <h2><span class="no">10</span>本政策的更新</h2>
+        <p>我们可能会根据功能变化或法规要求更新本政策，更新后的版本将在本页面发布并标注更新日期。若涉及重大变更，我们会在 App 内以显著方式提示你。继续使用本 App 即表示你接受更新后的政策。</p>
+
+        <h2><span class="no">11</span>联系我们</h2>
+        <p>如你对本隐私政策有任何疑问、意见或投诉，欢迎通过以下邮箱联系我们：</p>
+        <div class="mail-card">
+          <div class="label">隐私事务联系邮箱</div>
+          <a class="mail" href="mailto:1171714214@qq.com">1171714214@qq.com</a>
+        </div>
+        <p>我们会在收到邮件后的 <strong>15 个工作日内</strong>予以回复。</p>
+      </div>
+    </section>
+
+    <!-- ============ 用户协议 ============ -->
+    <section class="page" id="agreement">
+      <div class="card">
+        <div class="lead">
+          欢迎使用 <b>星座知势</b>。本协议是你与本 App 开发者之间关于下载、安装、使用本 App 及相关服务的约定。请你在使用前仔细阅读，<b>下载、安装或使用本 App 即表示你已阅读并同意本协议全部内容</b>。
+        </div>
+
+        <h2><span class="no">1</span>协议的范围与接受</h2>
+        <p>本协议适用于「星座知势」iOS 客户端（含桌面小组件、文件预览等随附功能）。你若不同意本协议任何内容，请停止使用并卸载本 App。</p>
+
+        <h2><span class="no">2</span>服务内容</h2>
+        <p>本 App 为用户提供星座文化相关的娱乐内容与工具，包括但不限于：</p>
+        <ul>
+          <li>今日 / 本周 / 本月星座运势浏览；</li>
+          <li>塔罗牌占卜互动体验；</li>
+          <li>星座配对与关系解读；</li>
+          <li>十二星座百科与星座详情；</li>
+          <li>桌面小组件、每日运势提醒、塔罗音效、深浅色主题等个性化功能。</li>
+        </ul>
+        <p class="tagline">所有内容仅供娱乐参考，不构成任何专业建议。</p>
+
+        <h2><span class="no">3</span>使用许可</h2>
+        <p>在你遵守本协议的前提下，我们授予你一项<strong>个人的、非商业性的、不可转让、不可再许可</strong>的有限许可，用于在你自己拥有或控制的 Apple 设备上使用本 App。</p>
+        <p>你不得：</p>
+        <ul>
+          <li>对本 App 进行反向工程、反编译、破解、篡改或制作衍生作品；</li>
+          <li>未经许可复制、分发、出售、出租、转授权本 App 或其任何部分；</li>
+          <li>批量抓取、爬取、镜像本 App 的内容或素材；</li>
+          <li>移除或修改本 App 中的版权、商标及其他权利声明。</li>
+        </ul>
+
+        <h2><span class="no">4</span>账号与设备</h2>
+        <p>本 App 无需注册账号。你的设置与数据保存在本地设备中，请自行妥善保管设备与系统账号。因设备丢失、系统重装、误删 App 等导致的本地设置或数据丢失，我们不承担恢复责任。</p>
+
+        <h2><span class="no">5</span>付费服务</h2>
+        <p>本 App 提供两种会员方案，具体价格与权益以 App 内订阅页面及 App Store 实际显示为准：</p>
+        <ul>
+          <li><strong>一次性购买 · 永久拥有</strong>：¥198，一次付费，终身使用，无后续费用；</li>
+          <li><strong>连续订阅 · 每日相伴</strong>：首月 ¥1，之后 ¥9/月，按月自动续费，可随时取消。</li>
+        </ul>
+        <p>付费会员可解锁深度运势解读、无限塔罗占卜、专属星盘报告、纯净无广告等权益。购买、续费、取消与退款的详细规则见<a href="#subscription" data-goto="subscription">《订阅条款》</a>。</p>
+
+        <h2><span class="no">6</span>用户行为规范</h2>
+        <p>你在使用本 App 时，不得利用本 App 从事任何违反法律法规、公序良俗或侵犯他人合法权益的行为，包括但不限于传播违法信息、侵害他人知识产权或其他权利。</p>
+
+        <h2><span class="no">7</span>知识产权</h2>
+        <p>本 App 的界面设计、文字内容、插画、图标、Logo、程序代码及相关素材的知识产权归开发者或相应权利人所有，受法律保护。未经书面许可，任何人不得将上述内容用于商业用途。</p>
+
+        <h2><span class="no">8</span>免责声明</h2>
+        <div class="note warn">
+          <p><b>娱乐内容声明：</b>本 App 中的星座运势、塔罗占卜、配对解读等内容，基于传统星座文化与算法生成，<b>仅供娱乐参考</b>，不具有科学预测效力，<b>不构成医疗、心理、法律、投资、婚姻等任何专业建议</b>。你依据上述内容作出的任何决定及由此产生的后果，由你自行承担。</p>
+        </div>
+        <p>我们会尽力保证服务的稳定与内容的准确，但不对服务中断、内容误差、设备兼容性问题作绝对保证。因不可抗力、系统故障、网络或设备原因导致的服务异常，我们在法律允许范围内不承担责任。</p>
+
+        <h2><span class="no">9</span>服务的变更与终止</h2>
+        <p>我们可能根据运营需要更新、调整或停止部分功能，并尽可能提前告知。若你违反本协议，我们有权暂停或终止向你提供服务。</p>
+
+        <h2><span class="no">10</span>协议的修改</h2>
+        <p>我们可能适时修订本协议，修订后的协议将在本页面公布并标注更新日期。若你在协议更新后继续使用本 App，即视为你接受修订后的协议。</p>
+
+        <h2><span class="no">11</span>法律适用与争议解决</h2>
+        <p>本协议的订立、执行与解释均适用<strong>中华人民共和国法律</strong>（不含冲突法）。因本协议产生的争议，双方应友好协商解决；协商不成的，任何一方可向开发者所在地有管辖权的人民法院提起诉讼。</p>
+
+        <h2><span class="no">12</span>联系我们</h2>
+        <p>如你对本协议有任何疑问，请发送邮件至：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>。</p>
+      </div>
+    </section>
+
+    <!-- ============ 订阅条款 ============ -->
+    <section class="page" id="subscription">
+      <div class="card">
+        <div class="lead">
+          本条款适用于你在 <b>星座知势</b> 中购买会员权益的行为，包括<b>连续订阅（自动续费）</b>与<b>一次性购买（永久会员）</b>。购买前请仔细阅读，<b>完成购买即表示你同意本条款</b>。
+        </div>
+
+        <h2><span class="no">1</span>会员方案</h2>
+        <div class="plans">
+          <div class="plan">
+            <span class="badge">推荐</span>
+            <h4>一次性购买 · 永久拥有</h4>
+            <div class="desc">一次付费，终身使用，无任何后续费用</div>
+            <div class="price"><span class="num">¥198</span><span class="unit">/ 终身</span></div>
+          </div>
+          <div class="plan">
+            <h4>连续订阅 · 每日相伴</h4>
+            <div class="desc">首月优惠，之后按月自动续费，可随时取消</div>
+            <div class="price"><span class="num">¥1</span><span class="unit">首月</span><span class="old">之后 ¥9/月</span></div>
+          </div>
+        </div>
+        <p class="tagline">实际价格、币种与优惠以 App 内购买页面及 App Store 支付确认页显示为准。</p>
+
+        <h2><span class="no">2</span>会员权益</h2>
+        <div class="benefits">
+          <div class="benefit"><span class="ic">✧</span>深度运势解读</div>
+          <div class="benefit"><span class="ic">✧</span>无限塔罗占卜</div>
+          <div class="benefit"><span class="ic">✧</span>专属星盘报告</div>
+          <div class="benefit"><span class="ic">✧</span>纯净无广告体验</div>
+        </div>
+        <p>会员权益的具体范围可能随版本迭代优化调整，调整不影响你已购买权益的有效期。</p>
+
+        <h2><span class="no">3</span>新用户免费体验</h2>
+        <p>首次安装本 App 的新用户，可自动获得 <strong>48 小时完整功能免费体验</strong>。体验期结束后，如你尚未购买任一会员方案，部分功能将受到限制，并展示订阅页面。体验时长自首次启动 App 起计算，卸载重装不重复赠送。</p>
+
+        <h2><span class="no">4</span>自动续费规则</h2>
+        <ul>
+          <li><strong>扣款方式：</strong>订阅费用将通过你的 Apple ID 绑定的支付方式，由 Apple App Store 代为扣款；</li>
+          <li><strong>订阅周期：</strong>1 个月，自购买（或上次续费）成功之日起计算；</li>
+          <li><strong>自动续费：</strong>除非在当前订阅周期<strong>到期前至少 24 小时</strong>取消，否则系统将自动为你续订并扣款；</li>
+          <li><strong>取消后：</strong>已支付的当期订阅仍然有效，可使用至当前周期结束，到期后不再续费；</li>
+          <li><strong>首月优惠：</strong>「首月 ¥1」为面向新订阅用户的一次性优惠，续费时按 ¥9/月 执行，具体以支付确认页为准。</li>
+        </ul>
+
+        <h2><span class="no">5</span>如何取消订阅</h2>
+        <p>自动续费由 Apple 统一管理，请按以下任一方式取消：</p>
+        <ol class="steps">
+          <li>打开 iPhone「设置」→ 点击顶部的 <strong>Apple 账户（你的名字）</strong>；</li>
+          <li>进入 <strong>「订阅」</strong>，在列表中找到 <strong>「星座知势」</strong>；</li>
+          <li>点击 <strong>「取消订阅」</strong>（或「取消免费试用」）并确认。</li>
+        </ol>
+        <p>你也可以在 App Store 中点击右上角头像 →「订阅」进行管理。若在列表中找不到订阅，说明当前 Apple ID 下没有生效中的订阅。</p>
+        <div class="note warn">
+          <b>请注意：</b>仅删除本 App 或卸载应用<strong>不会</strong>取消自动续费，必须按上述步骤在系统设置中取消。
+        </div>
+
+        <h2><span class="no">6</span>退款说明</h2>
+        <p>本 App 的付费均通过 Apple App Store 完成，<strong>退款由 Apple 依据其政策审核与处理</strong>，开发者无权直接为你办理退款。如需申请退款，请访问 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>，登录购买时使用的 Apple ID，选择对应订单提交申请。</p>
+
+        <h2><span class="no">7</span>价格调整</h2>
+        <p>我们可能根据运营情况调整会员价格或优惠力度。价格调整不会影响已生效的订阅周期；若续费价格发生变化，将按照 Apple 的规则提前通知并在必要时征得你的同意。</p>
+
+        <h2><span class="no">8</span>其他约定</h2>
+        <ul>
+          <li>会员权益仅限购买者本人 Apple ID 使用，不得转让、出租或共享；</li>
+          <li>如因你违反<a href="#agreement" data-goto="agreement">《用户协议》</a>导致服务被终止，已支付费用不予退还；</li>
+          <li>本条款未尽事宜，适用<a href="#agreement" data-goto="agreement">《用户协议》</a>及 Apple 媒体服务条款。</li>
+        </ul>
+
+        <h2><span class="no">9</span>联系我们</h2>
+        <p>如对订阅、扣款或权益有任何疑问，请发送邮件至：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>，并附上 Apple 订单号以便我们协助核查。</p>
+      </div>
+    </section>
+
+    <!-- ============ 联系我们 ============ -->
+    <section class="page" id="contact">
+      <div class="card">
+        <div class="lead">
+          感谢你使用 <b>星座知势</b>。无论是功能建议、问题反馈，还是隐私与条款相关的疑问，都欢迎通过以下方式与我们联系。
+        </div>
+
+        <h2><span class="no">1</span>联系邮箱</h2>
+        <div class="mail-card">
+          <div class="label">官方联系邮箱</div>
+          <a class="mail" href="mailto:1171714214@qq.com">1171714214@qq.com</a>
+        </div>
+        <p>为提高处理效率，反馈时建议附上：<strong>设备型号</strong>（如 iPhone 15）、<strong>iOS 系统版本</strong>、<strong>App 版本号</strong>，以及问题的<strong>截图或录屏</strong>。我们通常会在 <strong>15 个工作日内</strong>回复。</p>
+
+        <h2><span class="no">2</span>常见问题</h2>
+        <details class="faq">
+          <summary>如何取消自动续费？</summary>
+          <p>打开 iPhone「设置」→ 点击顶部 Apple 账户 →「订阅」→ 找到「星座知势」→「取消订阅」。仅删除 App 不会取消订阅，详见<a href="#subscription" data-goto="subscription">《订阅条款》</a>第 5 条。</p>
+        </details>
+        <details class="faq">
+          <summary>如何申请退款？</summary>
+          <p>退款由 Apple 审核处理，请前往 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a> 登录购买所用的 Apple ID 提交申请，开发者无法代为办理。</p>
+        </details>
+        <details class="faq">
+          <summary>换手机后，我的设置还在吗？</summary>
+          <p>默认星座、主题、开关等设置保存在当前设备的本地存储中。更换设备或重新安装后需重新设置；如已购买会员，可在新设备上通过同一 Apple ID 恢复购买状态。</p>
+        </details>
+        <details class="faq">
+          <summary>运势和塔罗结果准确吗？</summary>
+          <p>本 App 内容基于传统星座文化与算法生成，仅供娱乐参考，不构成医疗、投资、法律等任何专业建议，请理性看待。</p>
+        </details>
+        <details class="faq">
+          <summary>App 会上传我的个人信息吗？</summary>
+          <p>不会。本 App 无需注册，不收集、不上传你的个人信息，所有偏好设置仅保存在本地设备。详见<a href="#privacy" data-goto="privacy">《隐私政策》</a>。</p>
+        </details>
+
+        <h2><span class="no">3</span>相关条款</h2>
+        <ul>
+          <li><a href="#privacy" data-goto="privacy">隐私政策</a>：了解我们如何处理你的信息；</li>
+          <li><a href="#agreement" data-goto="agreement">用户协议</a>：使用本 App 的权利与义务；</li>
+          <li><a href="#subscription" data-goto="subscription">订阅条款</a>：会员方案、自动续费与退款规则。</li>
+        </ul>
+
+        <h2><span class="no">4</span>开发者信息</h2>
+        <p>应用名称：星座知势（XingZhiShi）<br>
+           应用标识：com.xingzhishi.app<br>
+           适用平台：iPhone / iPad（iOS 13.0 及以上）<br>
+           运营主体：个人开发者</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="links">
+      <button data-goto="privacy">隐私政策</button>
+      <button data-goto="agreement">用户协议</button>
+      <button data-goto="subscription">订阅条款</button>
+      <button data-goto="contact">联系我们</button>
+    </div>
+    <div class="copy">© 2026 星座知势 · 保留所有权利</div>
+    <div>联系邮箱：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a></div>
+  </footer>
+</div>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var LOGO = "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";
+  document.getElementById('appLogo').src = 'data:image/jpeg;base64,' + LOGO;
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var pill = document.getElementById('pill');
+  var tabsBar = document.getElementById('tabs');
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var current = 'privacy';
+
+  function movePill(btn) {
+    pill.style.width = btn.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + (btn.offsetLeft - 6) + 'px)';
+  }
+
+  function show(name, push) {
+    var target = document.getElementById(name);
+    if (!target) { name = 'privacy'; target = document.getElementById(name); }
+    current = name;
+    pages.forEach(function (p) { p.classList.toggle('active', p.id === name); });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-page') === name;
+      t.classList.toggle('active', on);
+      if (on) {
+        movePill(t);
+        // 移动端确保激活标签在可视区域
+        if (tabsBar.scrollWidth > tabsBar.clientWidth) {
+          var left = t.offsetLeft - tabsBar.clientWidth / 2 + t.offsetWidth / 2;
+          tabsBar.scrollTo({ left: left, behavior: 'smooth' });
+        }
+      }
+    });
+    if (push !== false && location.hash !== '#' + name) {
+      history.replaceState(null, '', '#' + name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.title = tabs.filter(function (t) { return t.getAttribute('data-page') === name; })[0].textContent.trim() + ' · 星座知势';
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-page')); });
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-goto]');
+    if (!el) return;
+    e.preventDefault();
+    show(el.getAttribute('data-goto'));
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace('#', '');
+    if (h && h !== current && document.getElementById(h)) show(h, false);
+  });
+
+  window.addEventListener('resize', function () {
+    var active = document.querySelector('.tab.active');
+    if (active) movePill(active);
+  });
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    progress.style.width = (p * 100) + '%';
+    toTop.classList.toggle('show', (h.scrollTop || document.body.scrollTop) > 480);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // 初始化
+  var initial = location.hash.replace('#', '');
+  show(document.getElementById(initial) ? initial : 'privacy', false);
+  window.addEventListener('load', function () {
+    var active = document.querySelector('.tab.active');
+    if (active) movePill(active);
+    onScroll();
+  });
+  setTimeout(function () {
+    var active = document.querySelector('.tab.active');
+    if (active) movePill(active);
+  }, 120);
+})();
+</script>
+</body>
+</html>
