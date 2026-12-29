@@ -142,6 +142,7 @@
     border-color:rgba(230,160,40,.28);color:#7A4A08;
   }
   .note b{color:inherit}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:5px;background:rgba(14,169,139,.09);color:#0B5C4E;word-break:break-all}
 
   /* 方案表 */
   .table-wrap{margin:12px 0 6px;border-radius:18px;border:1px solid var(--line);overflow-x:auto;background:rgba(255,255,255,.65)}
@@ -385,8 +386,8 @@
         <div class="doc-head">
           <h2>隐私政策</h2>
           <div class="meta">
-            <span class="pill">更新日期：2025 年 12 月 29 日</span>
-            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill">更新日期：2026 年 12 月 29 日</span>
+            <span class="pill">生效日期：2026 年 12 月 29 日</span>
             <span class="pill blue">适用：iOS 应用「用药助手」</span>
           </div>
         </div>
@@ -406,7 +407,13 @@
         <p>上述信息<strong>默认仅保存在你当前设备的应用沙盒与本地存储中</strong>，不会上传至我们的服务器，我们也不会远程访问、收集或备份这些信息。</p>
 
         <p><strong>2. 购买与订阅信息</strong></p>
-        <p>当你通过 App Store 购买订阅方案时，交易由 Apple 处理。我们不会接触、存储或获取你的支付账户、银行卡等支付信息；应用仅在本机记录权益状态，用于核验是否已解锁完整功能及恢复购买。</p>
+        <p>本应用需完成订阅后方可进入使用，不提供进入即赠送或免费开放完整功能的机制。全部订阅均为基于 <strong>StoreKit 2 的 App Store 自动续期订阅</strong>（同一订阅组，共 3 个方案，不包含非续期订阅商品）：</p>
+        <ul>
+          <li><strong>每年访问</strong>：¥398.00 / 年（折合 ¥7.65 / 周），产品 ID <code>com.huiming.yongyaojilu.year</code>；</li>
+          <li><strong>每月访问</strong>：¥198.00 / 月（约 ¥45.69 / 周），产品 ID <code>com.huiming.yongyaojilu.month</code>；</li>
+          <li><strong>每周方案</strong>：3 天免费试用（仅限首次订阅），试用结束后 ¥58.00 / 周自动续订，产品 ID <code>com.huiming.yongyaojilu.week</code>。</li>
+        </ul>
+        <p>引导页仅展示「每年访问」与「3 天免费试用（之后 ¥58.00 / 周）」两个选项，应用内「我的 → 订阅」展示全部 3 个选项，已订阅用户可再次点击任意选项进行订阅、升级或切换方案。交易与扣费由 Apple 处理，我们不会接触、存储或获取你的支付账户、银行卡等支付信息；应用仅通过 StoreKit 2 在本机核验有效订阅交易与权益状态，用于决定是否允许进入应用、支持恢复购买及方案切换，<strong>不采集或上传你的用药与健康数据</strong>。具体自动续订、取消与退款规则详见本页面「订阅条款」。</p>
 
         <p><strong>3. 设备权限（仅在你主动使用对应功能时申请）</strong></p>
         <ul>
@@ -429,7 +436,7 @@
           <li>在你的设备上展示今日用药计划、服药历史、统计报表与健康趋势；</li>
           <li>根据你的设置在本机触发用药提醒与复诊提醒；</li>
           <li>生成健康报告，并在你主动操作时由你选择导出或分享给家人、医生；</li>
-          <li>核验订阅权益状态，支持恢复购买；</li>
+          <li>通过 StoreKit 2 核验自动续期订阅权益状态，支持恢复购买与方案切换；</li>
           <li>维护应用正常运行所必需的本地日志（操作日志，仅保存在本机）。</li>
         </ul>
 
@@ -452,7 +459,7 @@
 
         <h3>五、第三方服务说明</h3>
         <ul>
-          <li><strong>Apple App Store 与 App 内购买</strong>：用于处理订阅交易、恢复购买，适用 Apple 的隐私政策与相关条款；</li>
+          <li><strong>Apple App Store 与 StoreKit 2 自动续期订阅</strong>：用于处理 3 个自动续期订阅方案的购买、续订、方案切换与恢复购买，适用 Apple 的隐私政策与相关条款；</li>
           <li><strong>iOS 系统通知</strong>：用于本地提醒推送，由系统在本机调度；</li>
           <li><strong>系统相册/相机</strong>：仅在你主动选择药品图片时调用。</li>
         </ul>
@@ -491,8 +498,8 @@
         <div class="doc-head">
           <h2>用户协议</h2>
           <div class="meta">
-            <span class="pill">更新日期：2025 年 12 月 29 日</span>
-            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill">更新日期：2026 年 12 月 29 日</span>
+            <span class="pill">生效日期：2026 年 12 月 29 日</span>
             <span class="pill blue">适用：iOS 应用「用药助手」</span>
           </div>
         </div>
@@ -588,8 +595,8 @@
         <div class="doc-head">
           <h2>订阅条款</h2>
           <div class="meta">
-            <span class="pill">更新日期：2025 年 12 月 29 日</span>
-            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill">更新日期：2026 年 12 月 29 日</span>
+            <span class="pill">生效日期：2026 年 12 月 29 日</span>
             <span class="pill blue">自动续订说明 · 取消方式 · 退款政策</span>
           </div>
         </div>
@@ -624,7 +631,7 @@
             </tbody>
           </table>
         </div>
-        <div class="note">以上价格以人民币展示，实际价格可能因国家/地区、App Store 商店及促销活动不同而有所差异，<b>最终价格以你设备上 App Store 购买确认页面显示的为准</b>。价格调整将按 App Store 规则提前通知。</div>
+        <div class="note">以上 3 个方案均为 <b>StoreKit 2 自动续期订阅</b>，置于同一订阅组，<b>非一次性买断或非续期订阅商品</b>；对应产品 ID 分别为 <code>com.huiming.yongyaojilu.year</code>、<code>com.huiming.yongyaojilu.month</code>、<code>com.huiming.yongyaojilu.week</code>（3 天免费试用作为周订阅的首次订阅推介优惠）。首次启动引导页展示「每年访问」与「3 天免费试用」2 个选项；进入应用后「我的 → 订阅」展示全部 3 个选项，已订阅用户亦可再次点击任意选项进行订阅或切换方案。以上价格以人民币展示，实际价格可能因国家/地区、App Store 商店及促销活动不同而有所差异，<b>最终价格以你设备上 App Store 购买确认页面显示的为准</b>。价格调整将按 App Store 规则提前通知。</div>
 
         <h3>二、自动续订与扣费规则</h3>
         <ul>
@@ -687,7 +694,7 @@
         <div class="doc-head">
           <h2>使用条款（EULA）</h2>
           <div class="meta">
-            <span class="pill">更新日期：2025 年 12 月 29 日</span>
+            <span class="pill">更新日期：2026 年 12 月 29 日</span>
             <span class="pill blue">Apple 标准最终用户许可协议</span>
           </div>
         </div>
