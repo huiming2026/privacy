@@ -304,7 +304,7 @@
           <li><strong>开发者不收集个人信息：</strong>本应用不要求注册账号，不收集姓名、手机号、邮箱、通讯录、位置、设备标识符等个人信息。</li>
           <li><strong>你主动录入的内容数据：</strong>包括礼簿记录（姓名、关系、金额、事由、日期、账簿、备注）、联系人资料、礼品信息、借还款记录、提醒事项等，均仅保存在你的设备本地。</li>
           <li><strong>应用设置：</strong>包括应用锁密码、隐藏金额开关、当前账簿与筛选条件等，同样仅保存在设备本地。</li>
-          <li><strong>购买信息：</strong>如你购买订阅或永久授权，交易由 Apple 通过 App Store 处理。开发者不获取你的支付卡号、账单地址等支付信息；仅可能通过 Apple 提供的去标识化交易凭证确认购买状态与恢复购买。</li>
+          <li><strong>购买信息：</strong>如你购买自动续期订阅，交易由 Apple 通过 App Store 处理。开发者不获取你的支付卡号、账单地址等支付信息；仅通过 Apple StoreKit 2 提供的已验证交易凭证确认订阅权益状态与恢复购买。</li>
         </ul>
 
         <h4><span class="num">二</span>信息的使用</h4>
@@ -329,7 +329,7 @@
 
         <h4><span class="num">五</span>第三方服务</h4>
         <ul>
-          <li><strong>Apple App Store 内购：</strong>订阅与一次性购买由 Apple 提供并处理，适用 Apple 的隐私政策与相关条款。</li>
+          <li><strong>Apple App Store 内购：</strong>自动续期订阅由 Apple 提供并处理，适用 Apple 的隐私政策与相关条款。</li>
           <li>本应用不集成第三方广告、统计分析、社交分享或崩溃追踪 SDK，不会向第三方共享你的记录数据。</li>
           <li>除法律法规另有规定或获得你的明确授权外，我们不会对外披露你的内容数据。</li>
         </ul>
@@ -389,10 +389,11 @@
 
         <h4><span class="num">三</span>订阅与内购</h4>
         <ul>
-          <li>本应用提供自动续期订阅与一次性买断等付费选项，具体项目、周期与价格以 App Store 购买确认页展示为准，并受本页面《订阅条款》约束。</li>
-          <li>连续订阅将通过你的 Apple ID 自动扣费，除非你在当前周期结束前至少 24 小时关闭自动续订；你可在 Apple ID 的订阅管理中查看或取消。</li>
+          <li>本应用仅提供同一订阅组内的 <b>3 个自动续期订阅方案</b>（每年访问 ¥398.00、每月访问 ¥198.00、3 天免费试用后 ¥58.00/周），不提供一次性买断或非续期订阅；具体项目、周期与价格以 App Store 购买确认页展示为准，并受本页面《订阅条款》约束。</li>
+          <li><b>只有完成有效订阅（含 3 天免费试用期）的用户才可使用本应用</b>。新用户须先完成引导页第 3 页的订阅选项，订阅成功或恢复出有效订阅后方可进入主界面；未订阅、取消或验证失败均无法进入。</li>
+          <li>订阅将通过你的 Apple ID 自动扣费，除非你在当前周期结束前至少 24 小时关闭自动续订；你可在 Apple ID 的订阅管理中查看或取消。</li>
           <li>付款在确认购买时从你的 Apple ID 账户扣除；退款申请由 Apple 按其政策处理，开发者无权直接决定退款。</li>
-          <li>你可以在订阅页面使用“恢复购买”恢复此前通过同一 Apple ID 购买的非消耗型项目或有效订阅。</li>
+          <li>你可以在应用内“订阅”页面点击任意方案进行切换或续订，也可以使用“恢复购买”恢复同一 Apple ID 下的有效订阅。</li>
         </ul>
 
         <h4><span class="num">四</span>数据与备份</h4>
@@ -448,10 +449,10 @@
           </div>
           <span class="stamp">生效日期：2026 年 12 月 29 日</span>
         </div>
-        <p class="lead">本条款适用于往来记账（WangLaiJiZhang）内提供的自动续期订阅与一次性买断服务。购买前请仔细阅读以下内容，并确认所选择的项目、周期与价格。</p>
+        <p class="lead">本条款适用于往来记账（WangLaiJiZhang）内提供的自动续期订阅服务。本应用不提供一次性买断或非续期订阅商品，只有完成有效订阅的用户方可使用本应用。购买前请仔细阅读以下内容，并确认所选择的项目、周期与价格。</p>
         <hr class="divider">
 
-        <h4><span class="num">一</span>订阅与买断项目</h4>
+        <h4><span class="num">一</span>订阅项目</h4>
         <div class="table-wrap">
           <table>
             <thead>
@@ -464,37 +465,38 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>周订阅（含免费试用）</strong></td>
-                <td>3 天免费试用<br>之后按周自动续订</td>
-                <td class="price">¥58 / 周<span class="sub">试用期后开始扣费</span></td>
-                <td>首次订阅可享 3 天免费试用；试用结束前未取消，将自动按周续订。</td>
-              </tr>
-              <tr>
-                <td><strong>月订阅</strong></td>
-                <td>按月自动续订</td>
-                <td class="price">首月 ¥1<span class="sub">次月起 ¥9 / 月</span></td>
-                <td>首月优惠价 ¥1，次月起按 ¥9/月自动续订。</td>
-              </tr>
-              <tr>
-                <td><strong>年订阅</strong></td>
+                <td><strong>每年访问</strong></td>
                 <td>按年自动续订</td>
-                <td class="price">¥388 / 年<span class="sub">约合 ¥7.46 / 周</span></td>
-                <td>按年扣费，到期前未取消将自动续订。</td>
+                <td class="price">¥398.00 / 年<span class="sub">折合 ¥7.65 / 周</span></td>
+                <td>引导页第 3 页与应用内“订阅”页可选；到期前未取消将自动续订。</td>
               </tr>
               <tr>
-                <td><strong>永久授权</strong></td>
-                <td>一次性买断</td>
-                <td class="price">¥198<span class="sub">非消耗型项目</span></td>
-                <td>一次购买永久使用，不参与自动续订，可在同一 Apple ID 下恢复购买。</td>
+                <td><strong>每月访问</strong></td>
+                <td>按月自动续订</td>
+                <td class="price">¥198.00 / 月<span class="sub">约 ¥45.69 / 周</span></td>
+                <td>应用内“订阅”页可选；到期前未取消将自动按月续订。</td>
+              </tr>
+              <tr>
+                <td><strong>3 天免费试用后每周访问</strong></td>
+                <td>3 天免费试用<br>之后按周自动续订</td>
+                <td class="price">¥58.00 / 周<span class="sub">试用期后开始扣费</span></td>
+                <td><b>未选择任何方案时的默认选项</b>，引导页第 3 页与应用内“订阅”页均默认优先展示；首次订阅可享 3 天免费试用，试用结束前未取消将自动按周续订。</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="callout warm">
-          <span class="ic">💡</span>以上价格与周期为当前展示信息，<b>实际价格、币种及税费以 App Store 购买确认页显示为准</b>；不同国家或地区可能有所差异。购买前请以确认页的最终信息为准。
+          <span class="ic">💡</span>以上 3 项均为同一订阅组内的自动续期订阅，<b>实际价格、币种及税费以 App Store 购买确认页显示为准</b>；不同国家或地区可能有所差异。购买前请以确认页的最终信息为准。
         </div>
 
-        <h4><span class="num">二</span>自动续订与扣费规则</h4>
+        <h4><span class="num">二</span>准入与切换规则</h4>
+        <ul>
+          <li><b>只有完成有效订阅（含 3 天免费试用期）的用户才可使用本应用</b>。新用户打开应用后须依次完成引导页第 3 页的订阅选项，仅在 Apple StoreKit 2 验证到有效订阅交易后进入主界面；取消购买、购买待处理或验证失败均不会放行。</li>
+          <li>如已有订阅到期或被撤销，应用将要求重新订阅后方可继续使用。</li>
+          <li>已订阅用户仍可在应用内“订阅”页面再次点击上述任意方案，进行方案切换或续订；同一订阅组内切换按 Apple 的规则结算，具体生效时间以系统提示为准。</li>
+        </ul>
+
+        <h4><span class="num">三</span>自动续订与扣费规则</h4>
         <ul>
           <li>订阅确认购买后，费用将通过你的 Apple ID 账户扣除，并按照所选周期自动续订。</li>
           <li>续订费用将在当前订阅周期结束前 24 小时内从你的 Apple ID 账户扣除。</li>
@@ -502,35 +504,35 @@
           <li>取消后，你仍可使用已付费周期内的服务，到期后不再续订。</li>
         </ul>
 
-        <h4><span class="num">三</span>免费试用说明</h4>
+        <h4><span class="num">四</span>免费试用说明</h4>
         <ul>
-          <li>周订阅提供的 3 天免费试用仅限符合条件的首次订阅用户，具体资格以 App Store 购买页显示为准。</li>
-          <li>请务必在免费试用结束前至少 24 小时取消，否则将按周订阅价格自动扣费。</li>
-          <li>如在免费试用期内购买其他订阅或买断项目，未使用的试用期将自动失效（以 Apple 规则为准）。</li>
+          <li>每周方案提供的 3 天免费试用仅限符合条件的首次订阅用户，具体资格以 App Store 购买页显示为准。</li>
+          <li>用户未主动选择方案时默认优先「3 天免费试用后 ¥58.00/周」；请在免费试用结束前至少 24 小时取消，否则将按 ¥58.00/周自动扣费。</li>
+          <li>如在免费试用期内购买其他订阅方案，未使用的试用期将自动失效（以 Apple 规则为准）。</li>
         </ul>
 
-        <h4><span class="num">四</span>管理与取消订阅</h4>
+        <h4><span class="num">五</span>管理与取消订阅</h4>
         <ul>
-          <li>你可以在 iOS / iPadOS 的“设置 → Apple ID → 订阅”中查看、管理或取消订阅，也可以访问 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple 订阅管理页面</a>。</li>
+          <li>你可以在 iOS / iPadOS 的“设置 → Apple ID → 订阅”中查看、管理或取消订阅，也可以在应用内“订阅”页点击“订阅管理”，或访问 <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener">Apple 订阅管理页面</a>。</li>
           <li>订阅管理、扣费与取消均由 Apple 系统统一处理，开发者无法直接为你修改或取消 Apple ID 订阅。</li>
         </ul>
 
-        <h4><span class="num">五</span>恢复购买</h4>
+        <h4><span class="num">六</span>恢复购买</h4>
         <ul>
-          <li>如你更换设备或重新安装应用，可在应用内“订阅”页面点击“恢复购买”，恢复同一 Apple ID 已购买的有效订阅或永久授权。</li>
-          <li>恢复购买需要登录购买时使用的同一 Apple ID，并保持网络连接。</li>
+          <li>如你更换设备或重新安装应用，可在引导页第 3 页或应用内“订阅”页面点击“恢复购买”，恢复同一 Apple ID 下仍有效的订阅。</li>
+          <li>恢复购买需要登录购买时使用的同一 Apple ID，并保持网络连接；若不存在有效订阅，将无法进入应用。</li>
         </ul>
 
-        <h4><span class="num">六</span>退款说明</h4>
+        <h4><span class="num">七</span>退款说明</h4>
         <ul>
           <li>所有购买均通过 Apple App Store 完成，退款申请须遵循 Apple 的退款政策，由 Apple 审核处理。</li>
           <li>开发者无权直接批准或拒绝退款；如需申请退款，请访问 Apple 官方退款渠道（如 reportaproblem.apple.com）。</li>
         </ul>
 
-        <h4><span class="num">七</span>价格调整</h4>
+        <h4><span class="num">八</span>价格调整</h4>
         <p>我们可能根据运营情况调整订阅价格。价格调整将遵循 Apple 的相关规则；如涉及现有订阅用户，Apple 会按规则提前通知，你可在生效前取消订阅。</p>
 
-        <h4><span class="num">八</span>条款变更与联系</h4>
+        <h4><span class="num">九</span>条款变更与联系</h4>
         <p>本条款可能随产品及平台规则变化适时更新，更新内容将在本页面公布。如对本条款或订阅扣费有疑问，请发送邮件至 <a href="mailto:1171714214@qq.com">1171714214@qq.com</a>，或通过 Apple 官方渠道处理订阅与退款事宜。</p>
 
         <div class="contact-card">
