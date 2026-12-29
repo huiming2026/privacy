@@ -180,7 +180,7 @@ button{font-family:inherit}
 .callout p{font-size:12.3px;line-height:1.85;color:#c9e8da;margin:0}
 
 /* 订阅方案 */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 16px}
 .plan{
   position:relative;border-radius:20px;padding:24px 22px 22px;
   border:1px solid var(--border);background:var(--card);
@@ -418,7 +418,7 @@ button{font-family:inherit}
       <div class="meta">
         <span>
           <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
-          最后更新：2026 年 12 月 19 日
+          最后更新：2026 年 12 月 29 日
         </span>
         <span>
           <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
@@ -448,7 +448,7 @@ button{font-family:inherit}
     <section class="sec">
       <div class="sec-head"><span class="num">01</span><h2>我们收集哪些信息</h2></div>
       <p>「放下了么」<strong>不需要注册，也没有账号体系</strong>，因此不会收集你的姓名、手机号、邮箱、通讯录、位置、相册、设备标识符等任何可识别个人身份的信息。</p>
-      <p>你在 App 里选择的答案、写下的文字、打卡记录、情绪急救记录与决策评估结果，只用于在本地向你展示，<em>不会离开你的设备</em>。</p>
+      <p>你在 App 里选择的答案、写下的文字、打卡记录、情绪急救记录、修炼记录与决策评估结果，只用于在本地向你展示，<em>不会离开你的设备</em>。</p>
     </section>
 
     <section class="sec">
@@ -470,13 +470,13 @@ button{font-family:inherit}
 
     <section class="sec">
       <div class="sec-head"><span class="num">04</span><h2>订阅与支付</h2></div>
-      <p>订阅与一次性购买均通过 <strong>App Store</strong> 完成，支付由 Apple 处理。我们无法接触、也不会保存你的银行卡号、账单地址或 Apple ID 密码等支付信息。</p>
-      <p>Apple 仅会向我们提供「是否处于有效订阅状态」这一必要信息，用于解锁 App 内的完整功能，不包含任何个人身份信息。订阅可随时在系统「设置 - Apple ID - 订阅」中取消，具体规则见<a href="#subscription">《订阅条款》</a>。</p>
+      <p>本 App 提供自动续订订阅方案（周付、月付、年付），订阅均通过 <strong>App Store</strong> 完成，支付由 Apple 处理。我们无法接触、也不会保存你的银行卡号、账单地址或 Apple ID 密码等支付信息。</p>
+      <p>Apple 仅会向我们提供「订阅是否有效、对应的方案及到期时间」等必要状态信息，用于解锁 App 内的完整功能与展示有效期，不包含任何个人身份信息。订阅可随时在系统「设置 - Apple ID - 订阅」中取消，具体价格、免费试用与续费规则见<a href="#subscription">《订阅条款》</a>。</p>
     </section>
 
     <section class="sec">
       <div class="sec-head"><span class="num">05</span><h2>系统权限</h2></div>
-      <p>App 不会主动申请相机、麦克风、通讯录、定位、相册等系统权限。唯一涉及的外部能力是「导出数据」时调起的<strong>系统分享面板</strong>，文件保存或发送到哪里完全由你自行决定，我们不会获知结果。</p>
+      <p>App 不会主动申请相机、麦克风、通讯录、定位、相册、通知等系统权限。唯一涉及的外部能力是「导出数据」时调起的<strong>系统分享面板</strong>，文件保存或发送到哪里完全由你自行决定，我们不会获知结果。</p>
       <div class="callout">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.4v.2"/></svg>
         <p>若未来某个版本确需新增权限，我们会在首次申请前说明用途，并同步更新本页内容；你可以拒绝授权，且不影响其他功能的使用。</p>
@@ -496,7 +496,7 @@ button{font-family:inherit}
 
     <section class="sec">
       <div class="sec-head"><span class="num">07</span><h2>未成年人</h2></div>
-      <p>如果你未满 14 周岁，请在监护人的陪同下阅读本政策并使用本 App。我们不会有任何针对未成年人的数据收集行为，也不会向未成年人推送广告或营销信息。</p>
+      <p>如果你未满 14 周岁，请在监护人的陪同下阅读本政策并使用本 App。未满 18 周岁的用户购买订阅前，应取得监护人的同意。我们不会有任何针对未成年人的数据收集行为，也不会向未成年人推送广告或营销信息。</p>
     </section>
 
     <section class="sec">
@@ -512,6 +512,7 @@ button{font-family:inherit}
       </ul>
     </section>
   </section>
+
   <!-- ================= 用户协议 ================= -->
   <section class="panel" id="page-terms" role="tabpanel" aria-label="用户协议" hidden>
     <div class="hero">
@@ -520,7 +521,7 @@ button{font-family:inherit}
       <div class="meta">
         <span>
           <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
-          生效日期：2026 年 12 月 19 日
+          生效日期：2026 年 12 月 29 日
         </span>
         <span>
           <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h6M9 16h6"/></svg>
@@ -528,7 +529,7 @@ button{font-family:inherit}
         </span>
       </div>
       <p class="lead">
-        本协议是你与「放下了么」之间关于使用本 App 的约定。请在使用前完整阅读，<strong>特别是关于免费体验、订阅付费与免责声明的条款</strong>。
+        本协议是你与「放下了么」之间关于使用本 App 的约定。请在使用前完整阅读，<strong>特别是关于订阅付费、自动续费与免责声明的条款</strong>。
       </p>
       <div class="hr-line"></div>
     </div>
@@ -536,17 +537,18 @@ button{font-family:inherit}
     <section class="sec">
       <div class="sec-head"><span class="num">01</span><h2>协议的接受与生效</h2></div>
       <p>你下载、安装或使用「放下了么」（以下简称「本 App」）即表示你已阅读、理解并同意本协议的全部内容。如果你不同意本协议的任何条款，请停止使用并卸载本 App。</p>
-      <p>你确认，在开始使用本 App 时，你具备与行为相适应的民事行为能力；未满 18 周岁的用户应在监护人同意与指导下使用。</p>
+      <p>你确认，在开始使用本 App 时，你具备与行为相适应的民事行为能力；未满 18 周岁的用户应在监护人同意与指导下使用，购买订阅前应取得监护人同意。</p>
     </section>
 
     <section class="sec">
       <div class="sec-head"><span class="num">02</span><h2>服务内容</h2></div>
       <p>本 App 是一个陪你处理情绪与关系的记录工具，目前提供以下功能：</p>
       <ul class="ticks">
-        <li><strong>29 天答题</strong>：每天一组三题，从觉察、证据走到决定，第 29 天生成总结；</li>
-        <li><strong>情绪急救</strong>：选择时长，用呼吸节奏与陪伴话语度过最难熬的一段；</li>
-        <li><strong>打卡与修炼</strong>：记录每一次坚持，写下暂时不想发出的话；</li>
-        <li><strong>决策评估</strong>：汇总决策期倾向题，给出一个参考方向。</li>
+        <li><strong>29 天答题</strong>：每天一套三题，从觉察、证据走到决定，第 29 套完成后生成总结报告与 30 天行动规则参考；</li>
+        <li><strong>情绪急救</strong>：从 6 种情绪状态中选择，按 10 分钟 / 1 分钟 / 30 秒时长进行呼吸引导，可提前结束并查看结果；</li>
+        <li><strong>每日打卡</strong>：每日一键打卡，记录连续天数、28 天打卡日历与鼓励语；</li>
+        <li><strong>修炼记录</strong>：写下暂时不想发出的话，内容仅保存在本机，可随时删除；</li>
+        <li><strong>决策评估</strong>：汇总答题倾向，给出一个参考方向。</li>
       </ul>
       <p>本 App <em>仅提供自我记录与自我觉察的工具</em>，不提供医疗诊断、心理治疗、法律或财务等专业服务。</p>
     </section>
@@ -570,31 +572,31 @@ button{font-family:inherit}
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">05</span><h2>免费体验</h2></div>
-      <p>新用户首次使用可获得 <strong>48 小时免费完整体验</strong>，体验期内可使用全部功能，且无需绑定任何支付方式。</p>
-      <p>体验期结束后，完整功能需要订阅或一次性购买后才能继续使用。免费体验由本 App 自动发放，<em>并非 App Store 的自动续期试用</em>，不会产生任何自动扣费。</p>
+      <div class="sec-head"><span class="num">05</span><h2>订阅、免费试用与自动续费</h2></div>
+      <p>首次使用时，你需要在引导页选择订阅方案并完成订阅后，才能进入并使用完整功能。本 App 提供三种自动续订方案：</p>
+      <ul class="ticks">
+        <li><strong>周付</strong>：3 天免费试用，试用结束后 ¥58.00 / 周，每周自动续订；</li>
+        <li><strong>月付</strong>：¥198.00 / 月（约 ¥45.69 / 周），每月自动续订；</li>
+        <li><strong>年付</strong>：¥398.00 / 年（折合 ¥7.65 / 周），每年自动续订。</li>
+      </ul>
+      <p>3 天免费试用仅适用于符合条件的首次订阅用户；如你当前不符合试用资格，App Store 购买页会直接显示应付价格。实际价格、币种与优惠可能因地区或 App Store 活动而不同，<em>以 App Store 购买页显示为准</em>。</p>
+      <p>所有支付均由 Apple 通过 App Store 处理，我们不会接触你的支付信息。具体续费、取消与退款规则见<a href="#subscription">《订阅条款》</a>；本 App 同时受 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（EULA）</a>约束。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">06</span><h2>订阅与付费</h2></div>
-      <p>本 App 提供「连续订阅（首月 ¥1，次月起 ¥9 / 月）」与「一次性购买（¥198，永久使用）」两种方案，具体价格、续费与退款规则以<a href="#subscription">《订阅条款》</a>及 App Store 购买页显示为准。</p>
-      <p>所有支付均由 Apple 通过 App Store 处理，我们不会接触你的支付信息。</p>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head"><span class="num">07</span><h2>用户内容与行为</h2></div>
+      <div class="sec-head"><span class="num">06</span><h2>用户内容与行为</h2></div>
       <p>你在本 App 中输入的答案、文字与记录均属于你。由于其仅保存在本地，我们无法访问、查看或使用这些内容。</p>
       <p>你应对自己输入的内容及使用本 App 的行为负责，不得利用本 App 从事任何违法、侵权或危害他人的活动。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">08</span><h2>知识产权</h2></div>
+      <div class="sec-head"><span class="num">07</span><h2>知识产权</h2></div>
       <p>本 App 的界面设计、图标、插画、文案、代码及相关素材的知识产权归开发者所有，受法律保护。未经书面许可，任何人不得复制、修改、传播或用于商业目的。</p>
       <p>「放下了么」的名称与标识仅可用于介绍、评论本 App 的正当场景，不得造成混淆或误导。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">09</span><h2>免责声明</h2></div>
+      <div class="sec-head"><span class="num">08</span><h2>免责声明</h2></div>
       <p>本 App 提供的一切内容<strong>仅供参考与自我记录</strong>，不构成医疗、心理、法律或财务建议，也不能替代专业人士的诊断与治疗。</p>
       <p>如果你正经历严重的身心困扰，或处于危险之中，请立即联系当地专业机构或紧急服务。你依据本 App 内容作出的任何决定及其后果，由你自行承担。</p>
       <div class="callout">
@@ -604,17 +606,18 @@ button{font-family:inherit}
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">10</span><h2>服务的变更与终止</h2></div>
+      <div class="sec-head"><span class="num">09</span><h2>服务的变更与终止</h2></div>
       <p>我们可能会对功能进行更新、优化或调整，也可能因维护、合规等原因暂停部分服务。若发生重大变更，我们会通过 App 内提示或本页公告告知。</p>
       <p>你可以随时停止使用并卸载本 App；卸载后本协议即终止，但已产生的付费与退款仍按《订阅条款》处理。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">11</span><h2>协议更新与联系方式</h2></div>
+      <div class="sec-head"><span class="num">10</span><h2>协议更新与联系方式</h2></div>
       <p>我们可能根据功能变化或法律要求更新本协议，更新后的版本将在本页公布并标注生效日期。更新后继续使用本 App，视为你接受修订后的协议。</p>
       <p>如对本协议有任何疑问，请联系：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>。</p>
     </section>
   </section>
+
   <!-- ================= 订阅条款 ================= -->
   <section class="panel" id="page-subscription" role="tabpanel" aria-label="订阅条款" hidden>
     <div class="hero">
@@ -623,7 +626,7 @@ button{font-family:inherit}
       <div class="meta">
         <span>
           <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/></svg>
-          生效日期：2026 年 12 月 19 日
+          生效日期：2026 年 12 月 29 日
         </span>
         <span>
           <svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg>
@@ -631,7 +634,7 @@ button{font-family:inherit}
         </span>
       </div>
       <p class="lead">
-        下面是「放下了么」的完整订阅方案与扣费规则。<strong>首次使用可免费体验 48 小时</strong>，体验结束后可自行选择是否订阅，不会自动扣费。
+        下面是「放下了么」的完整订阅方案与扣费规则。<strong>周付方案含 3 天免费试用</strong>，试用结束后按 ¥58.00 / 周自动续订；你可以随时在系统设置中取消，不会自动扣费。
       </p>
       <div class="hr-line"></div>
     </div>
@@ -639,41 +642,53 @@ button{font-family:inherit}
     <div class="plans">
       <div class="plan primary">
         <span class="tag">推荐</span>
-        <div class="pname">连续订阅</div>
-        <div class="price"><span class="cur">¥</span><span class="val">1</span><span class="unit">首月</span></div>
-        <div class="pdesc"><span>次月起 ¥9 / 月</span>，可随时取消<br>以最低成本，陪你度过最难的时候</div>
+        <div class="pname">3 天免费试用</div>
+        <div class="price"><span class="cur">¥</span><span class="val">58</span><span class="unit">/ 周</span></div>
+        <div class="pdesc"><span>3 天免费试用后 ¥58.00 / 周</span><br>每周自动续订，可随时取消</div>
         <ul>
-          <li>解锁全部功能与完整 29 天内容</li>
-          <li>首月 ¥1，次月起每月 ¥9</li>
+          <li>试用期内可使用全部功能</li>
+          <li>试用结束后按 ¥58.00 / 周续订</li>
           <li>可随时在系统设置中取消</li>
         </ul>
       </div>
       <div class="plan">
-        <div class="pname">一次性购买</div>
-        <div class="price"><span class="cur">¥</span><span class="val">198</span><span class="unit">永久使用</span></div>
-        <div class="pdesc"><span>一次付费，终身可用</span><br>不想有续费提醒，就选它</div>
+        <div class="pname">每月访问</div>
+        <div class="price"><span class="cur">¥</span><span class="val">198</span><span class="unit">/ 月</span></div>
+        <div class="pdesc"><span>约 ¥45.69 / 周</span><br>按月计费，可随时取消</div>
         <ul>
-          <li>解锁全部功能，长期有效</li>
-          <li>无自动续费，无后续扣款</li>
-          <li>适合希望一次解决的用户</li>
+          <li>解锁全部功能</li>
+          <li>¥198.00 / 月，每月自动续订</li>
+          <li>可随时在系统设置中取消</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="tag">最好的报价</span>
+        <div class="pname">每年访问</div>
+        <div class="price"><span class="cur">¥</span><span class="val">398</span><span class="unit">/ 年</span></div>
+        <div class="pdesc"><span>折合 ¥7.65 / 周</span><br>按年计费，长期使用更划算</div>
+        <ul>
+          <li>解锁全部功能</li>
+          <li>¥398.00 / 年，每年自动续订</li>
+          <li>折合 ¥7.65 / 周（年价 ÷ 52）</li>
         </ul>
       </div>
     </div>
 
     <section class="sec">
       <div class="sec-head"><span class="num">01</span><h2>订阅方案与价格</h2></div>
-      <p>本 App 提供两种解锁完整功能的方式：</p>
+      <p>本 App 提供三种自动续订订阅方案，用于解锁完整功能：</p>
       <ul class="ticks">
-        <li><strong>连续订阅</strong>：首月 ¥1，次月起 ¥9 / 月，按月自动续费；</li>
-        <li><strong>一次性购买</strong>：¥198，一次付费，永久使用，不涉及续费。</li>
+        <li><strong>周付（com.huiming.fangxialeme.sub.week）</strong>：3 天免费试用，试用结束后 <strong>¥58.00 / 周</strong>，每周自动续订；</li>
+        <li><strong>月付（com.huiming.fangxialeme.sub.monthly）</strong>：<strong>¥198.00 / 月</strong>（约 ¥45.69 / 周），每月自动续订；</li>
+        <li><strong>年付（com.huiming.fangxialeme.sub.year）</strong>：<strong>¥398.00 / 年</strong>（折合 ¥7.65 / 周，按年价格除以 52 计算），每年自动续订。</li>
       </ul>
       <p>实际价格可能因地区、币种或 App Store 的促销活动而不同，<em>以下单时 App Store 购买页显示的价格为准</em>。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">02</span><h2>免费体验说明</h2></div>
-      <p>新用户首次启动本 App 时，会自动获得 <strong>48 小时完整体验</strong>，期间可使用全部功能。</p>
-      <p>该体验由本 App 直接发放，<strong>不是 App Store 的自动续期试用</strong>，无需绑定支付方式，也不会在体验结束时自动扣费。体验结束后，如未订阅，部分功能将不可用，你的本地记录不会被删除。</p>
+      <div class="sec-head"><span class="num">02</span><h2>3 天免费试用说明</h2></div>
+      <p>周付方案为新符合条件的用户提供 <strong>3 天免费试用</strong>，试用期内可使用全部功能。</p>
+      <p>免费试用由 Apple 通过 App Store 管理，仅限符合试用资格的首次订阅用户；如果你当前不符合试用资格，购买页会直接显示应付价格。若未在试用结束前至少 24 小时取消，试用期结束后将按 <strong>¥58.00 / 周</strong> 自动续订并扣费。你可以在系统「设置 - Apple ID - 订阅」中随时取消。</p>
     </section>
 
     <section class="sec">
@@ -699,24 +714,31 @@ button{font-family:inherit}
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">05</span><h2>退款说明</h2></div>
+      <div class="sec-head"><span class="num">05</span><h2>恢复购买与叠加时长</h2></div>
+      <p>更换设备或重装 App 后，如你使用同一 Apple ID，可在订阅页点击「恢复购买」恢复已有订阅权益；恢复结果以 App Store 返回的当前有效订阅为准。</p>
+      <p>已订阅用户可再次选择方案并购买，App 会按所选方案在当前有效期上叠加时长（周付 +7 天、月付 +1 个月、年付 +1 年），并在订阅页显示叠加后的有效期。若 App Store 按方案切换、升级或降级处理，则以 App Store 实际生效的订阅权益为准。</p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head"><span class="num">06</span><h2>退款说明</h2></div>
       <p>所有支付与退款均由 Apple 处理。如需申请退款，请访问 <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>，登录 Apple ID 后选择对应订单提交申请。</p>
       <p>我们无权直接为你办理退款，也无法查看你的支付信息；退款是否通过由 Apple 依据其政策审核决定。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">06</span><h2>方案与价格调整</h2></div>
-      <p>我们可能根据运营情况新增或调整订阅方案。调整不会影响你已购买的一次性购买权益；对于连续订阅，价格变化会按 App Store 规则提前通知，你可以选择取消后再决定是否继续。</p>
+      <div class="sec-head"><span class="num">07</span><h2>方案与价格调整</h2></div>
+      <p>我们可能根据运营情况新增或调整订阅方案。对于自动续订订阅，价格或方案变化会按 App Store 规则提前通知，你可以选择取消后再决定是否继续。</p>
+      <p>本订阅条款与 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple 标准最终用户许可协议（EULA）</a>共同适用。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">07</span><h2>支付信息安全</h2></div>
-      <p>我们不会收集、存储或传输你的银行卡号、账单地址、Apple ID 密码等支付信息。App 仅接收 Apple 提供的「订阅是否有效」状态，用于解锁对应功能。</p>
+      <div class="sec-head"><span class="num">08</span><h2>支付信息安全</h2></div>
+      <p>我们不会收集、存储或传输你的银行卡号、账单地址、Apple ID 密码等支付信息。App 仅接收 Apple 提供的「订阅是否有效、方案与到期时间」状态，用于解锁对应功能。</p>
       <p>关于数据处理的其他说明，请参阅<a href="#privacy">《隐私政策》</a>。</p>
     </section>
 
     <section class="sec">
-      <div class="sec-head"><span class="num">08</span><h2>联系我们</h2></div>
+      <div class="sec-head"><span class="num">09</span><h2>联系我们</h2></div>
       <p>如对订阅、扣费或功能解锁有任何疑问，请通过邮箱联系我们，并尽量附上订单号或截图，以便我们更快协助排查：</p>
       <ul class="ticks">
         <li>邮箱：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a></li>
@@ -775,18 +797,18 @@ button{font-family:inherit}
     </details>
 
     <details class="faq">
-      <summary>为什么体验结束后需要订阅？<span class="plus"></span></summary>
-      <div class="a">新用户可免费体验全部功能 48 小时，体验由 App 自动发放，不绑定支付方式、不会自动扣费。体验结束后，完整功能需要订阅或一次性购买解锁；你已有的本地记录不会被删除。</div>
+      <summary>3 天免费试用是怎么扣费的？<span class="plus"></span></summary>
+      <div class="a">周付方案为符合条件的首次订阅用户提供 3 天免费试用，试用期内不会扣费。若未在试用结束前至少 24 小时取消，试用结束后将按 <strong>¥58.00 / 周</strong> 自动续订。月付为 ¥198.00 / 月（约 ¥45.69 / 周），年付为 ¥398.00 / 年（折合 ¥7.65 / 周），具体以 App Store 购买页显示为准。</div>
     </details>
 
     <details class="faq">
       <summary>换手机或重装后，数据还在吗？<span class="plus"></span></summary>
-      <div class="a">本 App 的数据仅保存在设备本地，<strong>不会自动同步</strong>。换设备或重装前，请先在旧设备上「导出数据」，再于新设备中妥善保管导出的文件。</div>
+      <div class="a">本 App 的数据仅保存在设备本地，<strong>不会自动同步</strong>。换设备或重装前，请先在旧设备上「导出数据」，再于新设备中妥善保管导出的文件。订阅权益可通过订阅页的「恢复购买」恢复（需使用同一 Apple ID）。</div>
     </details>
 
     <details class="faq">
       <summary>订阅扣费后功能没有解锁怎么办？<span class="plus"></span></summary>
-      <div class="a">请先确认当前 Apple ID 与购买时一致，并在网络正常的情况下重新打开 App。若仍未恢复，请邮件联系我们并附上 Apple 订单号，我们会协助排查。</div>
+      <div class="a">请先确认当前 Apple ID 与购买时一致，并在网络正常的情况下重新打开 App，或点击订阅页底部的「恢复购买」。若仍未恢复，请邮件联系我们并附上 Apple 订单号，我们会协助排查。</div>
     </details>
 
     <div class="sub-title">应用信息</div>
@@ -796,12 +818,13 @@ button{font-family:inherit}
         <div class="info-row"><span class="k">支持平台</span><span class="v">iPhone / iPad（竖屏）</span></div>
         <div class="info-row"><span class="k">当前版本</span><span class="v">1.0</span></div>
         <div class="info-row"><span class="k">数据存储</span><span class="v">仅本机，不上传</span></div>
+        <div class="info-row"><span class="k">订阅方案</span><span class="v">周付 / 月付 / 年付自动续订</span></div>
         <div class="info-row"><span class="k">联系邮箱</span><span class="v"><a href="mailto:1171714214@qq.com">1171714214@qq.com</a></span></div>
       </div>
     </section>
   </section>
 
-</main>
+  </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
