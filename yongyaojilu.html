@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EAF6F2">
+<meta name="description" content="用药助手隐私政策、用户协议、订阅条款与使用条款（EULA）">
+<title>用药助手 · 隐私政策与协议</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234E9BF8'/%3E%3Cpath d='M32 11l15 5.4v13.4c0 10.4-6.2 16.8-15 19.7-8.8-2.9-15-9.3-15-19.7V16.4z' fill='%23fff' fill-opacity='.92'/%3E%3Cpath d='M29 21h6v5.4h5.4v6H35v5.4h-6v-5.4h-5.4v-6H29z' fill='%233B82F0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --accent:#0EA98B;
+    --accent-deep:#067A62;
+    --blue:#3E8FF5;
+    --ink:#0E2B28;
+    --ink2:#3D5A56;
+    --muted:#7B918E;
+    --line:rgba(14,90,78,.10);
+    --card:rgba(255,255,255,.86);
+    --card-border:rgba(255,255,255,.95);
+    --radius:26px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 12% -6%, rgba(120,214,192,.34), transparent 62%),
+      radial-gradient(820px 520px at 96% 4%, rgba(112,180,255,.30), transparent 60%),
+      radial-gradient(760px 620px at 50% 108%, rgba(120,214,192,.22), transparent 62%),
+      linear-gradient(165deg,#EEF9F5 0%,#E8F4FB 52%,#F1F8FF 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(14,90,78,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,90,78,.035) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at 50% 20%, #000 0%, transparent 72%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 20%, #000 0%, transparent 72%);
+    z-index:0;
+  }
+  .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:26px 16px 56px}
+
+  /* 顶部品牌 */
+  .brand{display:flex;align-items:center;gap:14px;padding:4px 6px 18px}
+  .logo{width:60px;height:60px;flex:0 0 60px;border-radius:17px;display:block;box-shadow:0 12px 26px rgba(46,120,240,.26), 0 2px 6px rgba(10,60,120,.12)}
+  .brand-txt{min-width:0}
+  .brand-txt h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.4px;color:var(--ink);line-height:1.25}
+  .brand-txt p{margin:3px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.3px}
+
+  /* 切换栏 */
+  .tabs{
+    position:sticky;top:10px;z-index:30;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+    padding:6px;
+    background:rgba(255,255,255,.78);
+    border:1px solid rgba(255,255,255,.92);
+    border-radius:22px;
+    box-shadow:0 14px 34px rgba(18,82,72,.10), inset 0 1px 0 rgba(255,255,255,.8);
+    backdrop-filter:blur(20px) saturate(1.4);
+    -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  }
+  .tab{
+    appearance:none;border:0;background:transparent;cursor:pointer;
+    padding:10px 4px;border-radius:16px;
+    font-family:inherit;font-size:13.5px;font-weight:700;color:#4E6B66;
+    letter-spacing:.2px;white-space:nowrap;
+    transition:background .22s ease, color .22s ease, box-shadow .22s ease, transform .15s ease;
+  }
+  .tab:hover{color:var(--accent-deep);background:rgba(14,169,139,.08)}
+  .tab:active{transform:scale(.97)}
+  .tab.on{
+    color:#fff;
+    background:linear-gradient(135deg,#14B697 0%,#0A9178 100%);
+    box-shadow:0 8px 18px rgba(14,169,139,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* 内容卡片 */
+  .panel{display:none}
+  .panel.on{display:block;animation:rise .32s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .doc{
+    margin-top:16px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:26px 26px 30px;
+    box-shadow:0 20px 46px rgba(18,82,72,.09), 0 2px 8px rgba(18,82,72,.04);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .doc-head{padding-bottom:14px;border-bottom:1px dashed var(--line);margin-bottom:6px}
+  .doc-head h2{margin:0;font-size:22px;font-weight:900;letter-spacing:.4px;color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11.5px;font-weight:700;color:var(--accent-deep);
+    background:rgba(14,169,139,.10);
+    border:1px solid rgba(14,169,139,.18);
+    padding:4px 10px;border-radius:999px;line-height:1.4;
+  }
+  .pill.blue{color:#1C63C8;background:rgba(62,143,245,.10);border-color:rgba(62,143,245,.20)}
+  .lead{font-size:14.5px;color:var(--ink2);line-height:1.9;margin:14px 0 0}
+
+  h3{
+    margin:26px 0 8px;font-size:16.5px;font-weight:800;color:#0B3A34;letter-spacing:.2px;
+    display:flex;align-items:center;gap:9px;
+  }
+  h3::before{
+    content:"";width:4px;height:16px;border-radius:3px;flex:0 0 4px;
+    background:linear-gradient(180deg,#19BD9E,#0A8C73);
+    box-shadow:0 0 0 3px rgba(14,169,139,.10);
+  }
+  p{font-size:14.5px;line-height:1.92;color:var(--ink2);margin:8px 0}
+  ul{margin:8px 0 4px;padding:0;list-style:none}
+  li{position:relative;font-size:14.5px;line-height:1.88;color:var(--ink2);padding-left:17px;margin:5px 0}
+  li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#22C3A3,#0B9178);opacity:.9}
+  strong{color:#0B3A34;font-weight:800}
+  a{color:var(--accent-deep);text-decoration:none;border-bottom:1px solid rgba(6,122,98,.25);word-break:break-all;transition:border-color .2s,color .2s}
+  a:hover{color:#045C4B;border-color:#045C4B}
+  .mono{font-variant-numeric:tabular-nums}
+
+  .note{
+    margin:14px 0;padding:13px 15px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(240,251,247,.95),rgba(232,246,255,.85));
+    border:1px solid rgba(14,169,139,.18);
+    font-size:13px;line-height:1.85;color:#2C5752;
+  }
+  .note.warn{
+    background:linear-gradient(135deg,rgba(255,249,236,.95),rgba(255,244,232,.85));
+    border-color:rgba(230,160,40,.28);color:#7A4A08;
+  }
+  .note b{color:inherit}
+
+  /* 方案表 */
+  .table-wrap{margin:12px 0 6px;border-radius:18px;border:1px solid var(--line);overflow-x:auto;background:rgba(255,255,255,.65)}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  th,td{padding:12px 14px;text-align:left;font-size:13.5px;line-height:1.7;vertical-align:top}
+  th{font-size:12.5px;font-weight:800;color:#0B3A34;background:rgba(14,169,139,.07);white-space:nowrap;border-bottom:1px solid var(--line)}
+  td{color:var(--ink2);border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  td strong{white-space:nowrap}
+
+  /* EULA 链接卡 */
+  .linkcard{
+    margin:14px 0 4px;padding:16px 18px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(62,143,245,.10),rgba(14,169,139,.09));
+    border:1px solid rgba(62,143,245,.18);
+  }
+  .linkcard .t{font-size:13px;font-weight:800;color:#0B3A34;margin-bottom:4px}
+  .linkcard a{font-size:13px}
+  .btn-link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+    padding:10px 16px;border-radius:14px;border:0;
+    background:linear-gradient(135deg,#3E9AF7,#2C7CEB);color:#fff;font-size:13px;font-weight:700;
+    box-shadow:0 8px 18px rgba(44,124,235,.28);text-decoration:none;
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-link:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(44,124,235,.34);color:#fff}
+  .btn-link:active{transform:scale(.98)}
+
+  /* 页脚 */
+  footer{margin-top:22px;padding:18px 8px 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.9}
+  footer .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:8px}
+  footer a{color:#4C6B66;border-bottom-color:rgba(76,107,102,.25)}
+  footer a:hover{color:var(--accent-deep)}
+  footer .mail{color:var(--accent-deep);font-weight:700;border-bottom-color:rgba(6,122,98,.25)}
+
+  /* 回到顶部 */
+  .totop{
+    position:fixed;right:16px;bottom:20px;z-index:40;
+    width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.86);color:var(--accent-deep);
+    box-shadow:0 10px 26px rgba(18,82,72,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .totop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .totop:active{transform:scale(.94)}
+
+  @media (max-width:640px){
+    .wrap{padding:18px 12px 46px}
+    .brand{padding:2px 4px 14px;gap:12px}
+    .logo{width:52px;height:52px;flex-basis:52px;border-radius:15px}
+    .brand-txt h1{font-size:20px}
+    .brand-txt p{font-size:11.5px}
+    .tabs{top:8px;gap:4px;padding:5px;border-radius:19px}
+    .tab{font-size:12.5px;padding:9px 2px;border-radius:14px}
+    .doc{margin-top:12px;padding:20px 17px 24px;border-radius:22px}
+    .doc-head h2{font-size:19.5px}
+    .lead{font-size:14px}
+    h3{font-size:15.5px;margin-top:22px}
+    p,li{font-size:14px}
+    .totop{right:12px;bottom:16px}
+  }
+  @media (max-width:360px){
+    .tab{font-size:11.5px;letter-spacing:0}
+  }
+  @media print{
+    body{background:#fff}
+    body::before,.tabs,.totop{display:none!important}
+    .panel{display:block!important;break-inside:avoid}
+    .doc{box-shadow:none;border:1px solid #ddd;background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 品牌头部（真实 App Logo 内联 SVG） -->
+  <header class="brand">
+    <svg class="logo" viewBox="0 0 256 256" role="img" aria-label="用药助手 Logo">
+      <defs>
+        <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#74BCFF"/>
+          <stop offset=".55" stop-color="#4F9DF8"/>
+          <stop offset="1" stop-color="#3A82EF"/>
+        </linearGradient>
+        <radialGradient id="lg-glow" cx=".26" cy=".16" r=".85">
+          <stop offset="0" stop-color="#D3EAFF" stop-opacity=".85"/>
+          <stop offset="1" stop-color="#D3EAFF" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lg-shield" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#FFFFFF" stop-opacity=".26"/>
+        </linearGradient>
+        <linearGradient id="lg-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#E6F0FF"/>
+        </linearGradient>
+        <linearGradient id="lg-cap" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FFFFFF"/>
+          <stop offset="1" stop-color="#D5E6FF"/>
+        </linearGradient>
+        <linearGradient id="lg-heart" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFA3B5"/>
+          <stop offset="1" stop-color="#F0506C"/>
+        </linearGradient>
+        <linearGradient id="lg-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#54AEFF"/>
+          <stop offset="1" stop-color="#1E6CE6"/>
+        </linearGradient>
+        <linearGradient id="lg-yellow" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FFD866"/>
+          <stop offset="1" stop-color="#FFB12E"/>
+        </linearGradient>
+        <clipPath id="lg-clip"><rect width="256" height="256" rx="58"/></clipPath>
+        <clipPath id="lg-capclip"><rect x="189" y="88" width="28" height="62" rx="14"/></clipPath>
+      </defs>
+
+      <g clip-path="url(#lg-clip)">
+        <rect width="256" height="256" fill="url(#lg-bg)"/>
+        <rect width="256" height="256" fill="url(#lg-glow)"/>
+
+        <!-- 盾牌 + 十字 -->
+        <path d="M128 26 L198 52 V124 C198 166 168 196 128 210 C88 196 58 166 58 124 V52 Z"
+              fill="url(#lg-shield)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M120 68 h16 v16 h16 v16 h-16 v16 h-16 v-16 h-16 v-16 h16 Z" fill="#FFFFFF" fill-opacity=".88"/>
+
+        <!-- 爱心 -->
+        <g transform="translate(36 78) rotate(-8 12 12) scale(1.6)">
+          <path d="M12 21 C12 21 3 14.6 3 8.6 C3 5.1 5.6 2.6 8.6 2.6 C10.4 2.6 11.6 3.5 12 4.7 C12.4 3.5 13.6 2.6 15.4 2.6 C18.4 2.6 21 5.1 21 8.6 C21 14.6 12 21 12 21 Z"
+                fill="url(#lg-heart)"/>
+          <ellipse cx="7.6" cy="8.2" rx="2.1" ry="1.4" fill="#FFFFFF" fill-opacity=".55" transform="rotate(-28 7.6 8.2)"/>
+        </g>
+
+        <!-- 药瓶 -->
+        <g>
+          <rect x="26" y="172" width="48" height="58" rx="13" fill="#EAF4FF" fill-opacity=".95"/>
+          <rect x="26" y="172" width="48" height="58" rx="13" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3"/>
+          <rect x="32" y="158" width="36" height="17" rx="6" fill="#FFFFFF"/>
+          <rect x="36" y="163" width="28" height="3" rx="1.5" fill="#C6DDFB"/>
+          <circle cx="43" cy="203" r="8" fill="url(#lg-yellow)"/>
+          <circle cx="60" cy="212" r="6.5" fill="#FFFFFF"/>
+          <circle cx="45" cy="219" r="5" fill="#FFFFFF" fill-opacity=".9"/>
+        </g>
+
+        <!-- 日历 -->
+        <g transform="rotate(8 210 202)">
+          <rect x="182" y="176" width="60" height="54" rx="11" fill="#FFFFFF"/>
+          <rect x="182" y="176" width="60" height="14" rx="11" fill="#DCEBFF"/>
+          <rect x="182" y="184" width="60" height="6" fill="#DCEBFF"/>
+          <rect x="195" y="168" width="6" height="16" rx="3" fill="#A9C8F5"/>
+          <rect x="223" y="168" width="6" height="16" rx="3" fill="#A9C8F5"/>
+          <rect x="192" y="198" width="12" height="9" rx="3" fill="#DCEBFF"/>
+          <rect x="209" y="198" width="12" height="9" rx="3" fill="#DCEBFF"/>
+          <circle cx="224" cy="205" r="14" fill="#4EA8FF"/>
+          <path d="M218 205 l4.6 4.6 l8 -8.4" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- 护士身体 -->
+        <rect x="74" y="94" width="108" height="118" rx="52" fill="url(#lg-body)"/>
+
+        <!-- 护士帽 -->
+        <g transform="rotate(-6 128 98)">
+          <rect x="87" y="64" width="82" height="46" rx="23" fill="url(#lg-cap)"/>
+          <rect x="87" y="98" width="82" height="12" rx="6" fill="#C9DDFB"/>
+          <rect x="124" y="74" width="8" height="24" rx="2.4" fill="#2E7BF0"/>
+          <rect x="116" y="82" width="24" height="8" rx="2.4" fill="#2E7BF0"/>
+        </g>
+
+        <!-- 表情 -->
+        <ellipse cx="108" cy="140" rx="6.6" ry="8.4" fill="#47261F"/>
+        <circle cx="106" cy="137" r="2.1" fill="#FFFFFF"/>
+        <path d="M141 143 q8 -6.5 16 0" fill="none" stroke="#47261F" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M123 158 C127 170 142 172 148 160 C142 155.5 130 155.5 123 158 Z" fill="#D94F5C"/>
+        <path d="M129 166 C133 168 139 167.5 143 165 C141 171 132 171.5 129 166 Z" fill="#F5808A"/>
+        <ellipse cx="95" cy="156" rx="8.4" ry="5.2" fill="#FFB4C5" fill-opacity=".9"/>
+        <ellipse cx="162" cy="160" rx="8.4" ry="5.2" fill="#FFB4C5" fill-opacity=".9"/>
+
+        <!-- 胶囊（右手） -->
+        <g transform="rotate(30 203 119)">
+          <rect x="189" y="88" width="28" height="62" rx="14" fill="#FFFFFF"/>
+          <g clip-path="url(#lg-capclip)">
+            <rect x="189" y="88" width="28" height="34" fill="url(#lg-blue)"/>
+            <rect x="194" y="94" width="6" height="20" rx="3" fill="#FFFFFF" fill-opacity=".42"/>
+          </g>
+        </g>
+        <ellipse cx="180" cy="152" rx="15" ry="21" fill="url(#lg-body)" transform="rotate(24 180 152)"/>
+
+        <!-- 小铃铛 -->
+        <g transform="rotate(-24 76 168)">
+          <path d="M62 168 a15 15 0 0 1 30 0 l2 9 h-34 z" fill="url(#lg-yellow)"/>
+          <circle cx="77" cy="158" r="4.6" fill="#FFE08A"/>
+          <rect x="73" y="177" width="8" height="6" rx="3" fill="#F5A623"/>
+        </g>
+
+        <!-- 闹钟 -->
+        <g>
+          <circle cx="128" cy="205" r="43" fill="url(#lg-blue)"/>
+          <circle cx="128" cy="205" r="34" fill="#FFFFFF"/>
+          <g stroke="#2E7BF0" stroke-width="4.4" stroke-linecap="round">
+            <line x1="128" y1="179" x2="128" y2="184"/>
+            <line x1="154" y1="205" x2="149" y2="205"/>
+            <line x1="128" y1="231" x2="128" y2="226"/>
+            <line x1="102" y1="205" x2="107" y2="205"/>
+            <line x1="146" y1="187" x2="142.5" y2="190.5"/>
+            <line x1="146" y1="223" x2="142.5" y2="219.5"/>
+            <line x1="110" y1="223" x2="113.5" y2="219.5"/>
+            <line x1="110" y1="187" x2="113.5" y2="190.5"/>
+          </g>
+          <line x1="128" y1="205" x2="128" y2="185" stroke="#2E7BF0" stroke-width="6.4" stroke-linecap="round"/>
+          <line x1="128" y1="205" x2="146" y2="207" stroke="#2E7BF0" stroke-width="6.4" stroke-linecap="round"/>
+          <circle cx="128" cy="205" r="7.4" fill="url(#lg-yellow)"/>
+        </g>
+
+        <!-- 黄色小星星 -->
+        <g fill="url(#lg-yellow)">
+          <rect x="196" y="58" width="13" height="30" rx="6" transform="rotate(16 202 73)"/>
+          <rect x="224" y="74" width="12" height="26" rx="6" transform="rotate(48 230 87)"/>
+          <rect x="228" y="106" width="11" height="24" rx="5.5" transform="rotate(80 233 118)"/>
+        </g>
+      </g>
+    </svg>
+    <div class="brand-txt">
+      <h1>用药助手</h1>
+      <p>按时吃药 · 用药提醒 · 健康记录</p>
+    </div>
+  </header>
+
+  <!-- 四个可切换页面 -->
+  <nav class="tabs" role="tablist" aria-label="协议与政策">
+    <button class="tab on" role="tab" aria-selected="true" aria-controls="privacy" id="tab-privacy" data-tab="privacy">隐私政策</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="terms" id="tab-terms" data-tab="terms">用户协议</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="subscription" id="tab-subscription" data-tab="subscription">订阅条款</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="eula" id="tab-eula" data-tab="eula">使用条款</button>
+  </nav>
+
+  <main>
+    <!-- ======================= 隐私政策 ======================= -->
+    <section class="panel on" id="privacy" role="tabpanel" aria-labelledby="tab-privacy">
+      <article class="doc">
+        <div class="doc-head">
+          <h2>隐私政策</h2>
+          <div class="meta">
+            <span class="pill">更新日期：2025 年 12 月 29 日</span>
+            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill blue">适用：iOS 应用「用药助手」</span>
+          </div>
+        </div>
+
+        <p class="lead">「用药助手」（以下简称“本应用”）是一款用于个人日常用药记录、服药提醒、库存管理与健康指标记录的工具类应用。我们深知个人健康信息的重要性，并始终将“数据留在你的设备上”作为产品设计的首要原则。本隐私政策旨在向你清晰说明：我们如何处理你的信息、我们不会做什么，以及你享有的权利。使用本应用前，请仔细阅读并了解本政策。</p>
+
+        <h3>一、我们收集哪些信息</h3>
+        <p><strong>1. 用药与健康数据（仅存储在你的设备本地）</strong></p>
+        <ul>
+          <li>你在应用内主动录入的药品信息（名称、剂型、剂量、用药时段、与用餐的关系、备注、标签、药品图片等）；</li>
+          <li>服药打卡记录（已服用、稍后提醒、跳过等）与服药历史；</li>
+          <li>药品库存数量与保质期信息；</li>
+          <li>健康指标记录（如血压、血糖、体重等你自行录入的数值与时间）；</li>
+          <li>复诊日程（就诊时间、医院/科室、备注等）；</li>
+          <li>操作日志、应用偏好设置（主题、字体大小、应用锁密码等）。</li>
+        </ul>
+        <p>上述信息<strong>默认仅保存在你当前设备的应用沙盒与本地存储中</strong>，不会上传至我们的服务器，我们也不会远程访问、收集或备份这些信息。</p>
+
+        <p><strong>2. 购买与订阅信息</strong></p>
+        <p>当你通过 App Store 购买订阅或永久买断方案时，交易由 Apple 处理。我们不会接触、存储或获取你的支付账户、银行卡等支付信息；应用仅在本机记录权益状态，用于核验是否已解锁完整功能及恢复购买。</p>
+
+        <p><strong>3. 设备权限（仅在你主动使用对应功能时申请）</strong></p>
+        <ul>
+          <li><strong>通知权限</strong>：用于在你设定的用药时间与复诊提醒时间发送本地通知；</li>
+          <li><strong>照片权限</strong>：仅在你主动为药品选择/拍摄图片时读取你选中的图片，图片保存在本机；</li>
+          <li><strong>应用锁（密码）</strong>：用于在本机保护你的用药隐私，密码仅保存在本机。</li>
+        </ul>
+        <p>你可以随时在系统「设置 → 用药助手」中关闭相应权限；关闭后对应功能将不可用，但不影响其他功能的使用。</p>
+
+        <p><strong>4. 我们不收集的信息</strong></p>
+        <ul>
+          <li>本应用<strong>无需注册账号</strong>，不收集你的姓名、手机号、邮箱、身份证号等身份信息；</li>
+          <li>不接入第三方广告 SDK、统计分析 SDK，不进行用户画像或个性化广告推送；</li>
+          <li>不读取你的通讯录、短信、通话记录、精确定位等信息。</li>
+        </ul>
+        <div class="note">Apple 可能通过 App Store Connect 向我们提供汇总的、不可识别到个人的统计信息（如下载量、崩溃汇总），这些信息不包含你的用药与健康数据。</div>
+
+        <h3>二、我们如何使用信息</h3>
+        <ul>
+          <li>在你的设备上展示今日用药计划、服药历史、统计报表与健康趋势；</li>
+          <li>根据你的设置在本机触发用药提醒与复诊提醒；</li>
+          <li>生成健康报告，并在你主动操作时由你选择导出或分享给家人、医生；</li>
+          <li>核验订阅或买断权益状态，支持恢复购买；</li>
+          <li>维护应用正常运行所必需的本地日志（操作日志，仅保存在本机）。</li>
+        </ul>
+
+        <h3>三、信息的存储、保护与删除</h3>
+        <ul>
+          <li><strong>存储位置</strong>：所有用药与健康数据存储于你的设备本地；</li>
+          <li><strong>存储期限</strong>：在你使用本应用期间持续保存，直至你在应用内删除或卸载应用；</li>
+          <li><strong>安全保护</strong>：本应用提供应用锁功能，并建议你开启设备锁屏密码与系统加密备份；</li>
+          <li><strong>导出与备份</strong>：你可以在「数据备份与导出」中导出记录或进行本地备份，备份文件由你自行保管；</li>
+          <li><strong>删除数据</strong>：你可以在应用内随时编辑或删除单条记录，或在「我的 → 清除全部数据」中一键清除全部本地数据。清除后数据不可恢复，请谨慎操作；卸载本应用也会删除设备上的应用数据。</li>
+        </ul>
+
+        <h3>四、信息的共享、转让与公开披露</h3>
+        <ul>
+          <li>我们<strong>不会出售、出租、交易或对外提供</strong>你的用药与健康信息；</li>
+          <li>应用内不包含第三方广告、第三方统计或社交登录服务；</li>
+          <li>只有当你主动使用系统分享功能导出报告、备份文件时，相关信息才会由你自行提供给接收方；</li>
+          <li>仅在法律法规明确要求或司法机关、行政机关依法要求时，我们才可能在必要范围内配合提供依法应提供的信息（由于我们本身不收集你的健康数据，通常不存在此类数据可提供）。</li>
+        </ul>
+
+        <h3>五、第三方服务说明</h3>
+        <ul>
+          <li><strong>Apple App Store 与 App 内购买</strong>：用于处理订阅与买断交易、恢复购买，适用 Apple 的隐私政策与相关条款；</li>
+          <li><strong>iOS 系统通知</strong>：用于本地提醒推送，由系统在本机调度；</li>
+          <li><strong>系统相册/相机</strong>：仅在你主动选择药品图片时调用。</li>
+        </ul>
+
+        <h3>六、你的权利</h3>
+        <ul>
+          <li><strong>查阅与更正</strong>：你可在应用内随时查看并修改全部用药、健康指标与复诊记录；</li>
+          <li><strong>删除</strong>：可删除单条记录或清除全部本地数据；</li>
+          <li><strong>撤回授权</strong>：可在系统设置中关闭通知、照片等权限；</li>
+          <li><strong>注销</strong>：本应用无需账号，卸载应用并清除本地数据即可视为终止使用，我们无需保留你的任何数据；</li>
+          <li><strong>投诉与咨询</strong>：可通过本政策末尾的联系邮箱与我们联系。</li>
+        </ul>
+
+        <h3>七、未成年人保护</h3>
+        <p>本应用年龄分级为 4+，不主动收集未成年人的个人信息。若未成年人在监护人协助下使用本应用，相关数据应由监护人在知情同意的前提下录入和管理。</p>
+
+        <h3>八、数据跨境传输</h3>
+        <p>本应用的用药与健康数据默认存储于你的设备本地，我们不会将其传输至境外；App Store 交易相关处理由 Apple 按其规则进行。</p>
+
+        <h3>九、本政策的更新</h3>
+        <p>我们可能根据功能变化或法律法规要求适时更新本隐私政策。更新后的政策将在本页面及应用内公示，并标注更新日期；如涉及重大变化，我们会在应用内以显著方式提示。继续使用本应用即视为你已阅读并接受更新后的政策。</p>
+
+        <h3>十、联系我们</h3>
+        <p>如你对本隐私政策或个人信息处理有任何疑问、意见或投诉，请通过以下方式联系我们：</p>
+        <ul>
+          <li>联系邮箱：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a></li>
+          <li>我们将在收到你的反馈后 15 个工作日内予以回复。</li>
+        </ul>
+        <div class="note">本隐私政策的固定访问地址：<a href="https://huiming2026.github.io/privacy/yongyaojilu.html">https://huiming2026.github.io/privacy/yongyaojilu.html</a></div>
+      </article>
+    </section>
+
+    <!-- ======================= 用户协议 ======================= -->
+    <section class="panel" id="terms" role="tabpanel" aria-labelledby="tab-terms">
+      <article class="doc">
+        <div class="doc-head">
+          <h2>用户协议</h2>
+          <div class="meta">
+            <span class="pill">更新日期：2025 年 12 月 29 日</span>
+            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill blue">适用：iOS 应用「用药助手」</span>
+          </div>
+        </div>
+
+        <p class="lead">欢迎使用「用药助手」。本协议是你与本应用开发者（以下简称“我们”）之间关于使用本应用所订立的协议。请你在使用前认真阅读本协议全部内容，特别是涉及免责声明、责任限制、订阅与退款的条款。你开始使用本应用，即表示你已阅读、理解并同意接受本协议的全部约定。</p>
+
+        <h3>一、协议的接受与变更</h3>
+        <ul>
+          <li>你通过下载、安装、启动或以任何方式使用本应用，即视为你同意本协议；若你不同意其中任何条款，请立即停止使用并卸载本应用；</li>
+          <li>我们可能根据法律法规变化或产品功能调整适时修订本协议，修订后的协议将在本页面及应用内公布；修订后你继续使用本应用的，视为接受修订后的协议。</li>
+        </ul>
+
+        <h3>二、服务内容</h3>
+        <p>本应用是一款面向个人用户的日常用药管理工具，主要功能包括：</p>
+        <ul>
+          <li>多药品信息管理（名称、剂型、剂量、用药时段、用餐关系、备注、标签、图片等）；</li>
+          <li>灵活用药计划（每天、按星期、间隔天数、按需服用）；</li>
+          <li>服药打卡与记录（已服用、稍后提醒、跳过）、服药历史查询；</li>
+          <li>药品库存跟踪、余量不足提醒与可用天数预估；</li>
+          <li>用药统计（完成率、连续坚持天数）与健康指标记录、趋势展示；</li>
+          <li>复诊日程记录与多级提前提醒；</li>
+          <li>健康报告生成、数据备份与导出；</li>
+          <li>应用锁、大字体简洁模式、浅色/深色主题等辅助功能；</li>
+          <li>订阅或永久买断后可使用的完整版功能权益。</li>
+        </ul>
+        <p>我们可能根据实际情况对功能进行优化、调整或更新，具体以应用内实际提供的功能为准。</p>
+
+        <h3>三、医疗免责声明（重要）</h3>
+        <div class="note warn">
+          <b>本应用不是医疗器械，不提供医疗诊断、处方建议、用药方案或治疗建议，也不能替代执业医师、药师的专业意见。</b>
+        </div>
+        <ul>
+          <li>本应用仅用于帮助你记录和提醒日常用药，应用内展示的用药时间、剂量、库存、统计与健康指标等信息均来自你的自行录入，仅供参考；</li>
+          <li>具体用药方案（包括药品选择、剂量、频次、停药或换药等）请严格遵从医生或药师的指导；</li>
+          <li>如你出现身体不适、过敏、病情变化或紧急情况，请立即就医或拨打当地急救电话，切勿依赖本应用作出医疗决定；</li>
+          <li>因你自行调整用药、未遵医嘱或依赖应用记录而产生的任何后果，由你自行承担。</li>
+        </ul>
+
+        <h3>四、账户与数据</h3>
+        <ul>
+          <li>本应用无需注册账号，所有用药与健康数据默认仅保存在你的设备本地；</li>
+          <li>你应妥善保管自己的设备与应用锁密码，避免他人擅自查看你的用药记录；</li>
+          <li>本应用无法保证本地数据永不丢失（例如设备丢失、损坏、系统重置、卸载应用、清除数据等情形），<strong>建议你定期使用应用内备份与导出功能自行备份</strong>；</li>
+          <li>你应确保录入的信息真实、合法，不得录入他人的隐私信息用于非法目的。</li>
+        </ul>
+
+        <h3>五、订阅与内购</h3>
+        <p>本应用提供以下付费方案（具体价格与权益以 App Store 购买页面及应用内展示为准）：</p>
+        <ul>
+          <li><strong>连续包月</strong>：首月体验价 ¥1（仅限首次订阅），次月起按 ¥9/月 自动续订；</li>
+          <li><strong>永久买断</strong>：¥198 一次性购买，永久使用已购权益，不含自动续订。</li>
+        </ul>
+        <p>订阅的计费、续订、取消、恢复购买及退款等具体规则，详见本页面「订阅条款」及 Apple 的相关规则。你在购买前应仔细阅读并同意「订阅条款」与 Apple 标准使用条款（EULA）。</p>
+
+        <h3>六、使用规范</h3>
+        <ul>
+          <li>你不得利用本应用从事任何违反法律法规、公序良俗的活动；</li>
+          <li>你不得对本应用进行反向工程、反编译、破解、修改、篡改、出租、出借、分发或以其他方式侵犯本应用的知识产权；</li>
+          <li>你不得利用技术手段干扰本应用的正常运行，或绕过应用内购买机制获取付费权益；</li>
+          <li>你不得将本应用用于任何医疗机构的诊疗行为或替代专业医疗服务。</li>
+        </ul>
+
+        <h3>七、知识产权</h3>
+        <p>本应用的软件代码、界面设计、图标、图形、文字内容、商标及相关素材的知识产权归我们或相应权利人所有。除为正常使用本应用所必需的许可外，未经书面许可，你不得以任何方式复制、传播、修改或用于商业用途。</p>
+
+        <h3>八、免责声明与责任限制</h3>
+        <ul>
+          <li>提醒功能依赖 iOS 系统通知与设备设置，可能因系统限制、勿扰模式、通知权限关闭、设备关机、应用被系统清理等原因出现延迟或未送达，<strong>请勿将提醒功能作为按时用药的唯一依据</strong>；</li>
+          <li>因网络、设备故障、操作系统升级、第三方服务等非我们可控因素导致的服务中断、数据丢失或损害，我们在法律允许的范围内不承担责任；</li>
+          <li>在法律允许的最大范围内，我们对因使用或无法使用本应用所产生的间接、附带、特殊或惩罚性损害不承担责任；我们的累计赔偿责任不超过你为本应用实际支付的费用；</li>
+          <li>本协议中的任何内容均不排除或限制依法不能排除或限制的责任。</li>
+        </ul>
+
+        <h3>九、服务的中断、终止与变更</h3>
+        <p>我们可能因维护、升级、不可抗力等原因暂停或中断部分或全部服务；你可以随时停止使用并卸载本应用。协议终止后，与数据、知识产权、免责与责任限制相关的条款仍然有效。</p>
+
+        <h3>十、法律适用与争议解决</h3>
+        <p>本协议的订立、执行、解释及争议解决均适用中华人民共和国法律（不含冲突法规则）。因本协议产生的争议，双方应首先友好协商解决；协商不成的，任何一方可向有管辖权的人民法院提起诉讼。</p>
+
+        <h3>十一、其他</h3>
+        <ul>
+          <li>本协议部分条款被认定无效或不可执行的，不影响其他条款的效力；</li>
+          <li>本协议未尽事宜，参照本页面「隐私政策」「订阅条款」及 Apple 相关规则执行；</li>
+          <li>如对本协议有任何疑问，请联系：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ======================= 订阅条款 ======================= -->
+    <section class="panel" id="subscription" role="tabpanel" aria-labelledby="tab-subscription">
+      <article class="doc">
+        <div class="doc-head">
+          <h2>订阅条款</h2>
+          <div class="meta">
+            <span class="pill">更新日期：2025 年 12 月 29 日</span>
+            <span class="pill">生效日期：2025 年 12 月 29 日</span>
+            <span class="pill blue">自动续订说明 · 取消方式 · 退款政策</span>
+          </div>
+        </div>
+
+        <p class="lead">本订阅条款适用于你在「用药助手」iOS 应用中购买和使用的付费订阅及永久买断方案。购买前请仔细阅读以下内容，特别是自动续订的扣费规则、取消方式与退款说明。你确认购买，即表示你已阅读并同意本订阅条款、本应用「用户协议」「隐私政策」以及 Apple 标准使用条款（EULA）。</p>
+
+        <h3>一、订阅方案与价格</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>方案</th><th>价格</th><th>计费方式</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>连续包月</strong><br>（首月体验）</td>
+                <td><strong>首月 ¥1</strong><br>次月起 ¥9 / 月</td>
+                <td>自动续订<br>按月计费</td>
+                <td>首月体验价仅限首次订阅用户；首月结束后按 ¥9/月自动续订，可随时取消。</td>
+              </tr>
+              <tr>
+                <td><strong>永久买断</strong></td>
+                <td><strong>¥198</strong></td>
+                <td>一次性付费<br>不自动续订</td>
+                <td>一次购买永久使用完整版权益，无后续扣费。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">以上价格以人民币展示，实际价格可能因国家/地区、App Store 商店及促销活动不同而有所差异，<b>最终价格以你设备上 App Store 购买确认页面显示的为准</b>。价格调整将按 App Store 规则提前通知。</div>
+
+        <h3>二、自动续订与扣费规则</h3>
+        <ul>
+          <li>连续包月方案为<strong>自动续订订阅</strong>。确认购买后，费用将通过你的 Apple ID 账户扣除；</li>
+          <li>订阅将在当前计费周期结束前 <strong>24 小时内</strong>自动扣费并续订，续订成功后顺延一个计费周期；</li>
+          <li>首月体验价仅适用于首次订阅的用户，同一 Apple ID 仅可享受一次；体验期结束后按标准月费 ¥9/月续订；</li>
+          <li>若 Apple ID 余额不足或扣费失败，订阅可能无法续订，已购权益将在当前周期结束后失效；</li>
+          <li>永久买断方案为一次性付费，不产生自动续订扣费。</li>
+        </ul>
+
+        <h3>三、订阅权益</h3>
+        <ul>
+          <li>开通订阅或永久买断后，可解锁本应用完整版功能权益，包括完整的用药记录与管理、统计报告、健康指标趋势、健康报告导出、数据备份与导出等完整功能及后续新增的完整版功能；</li>
+          <li>订阅权益与你的 Apple ID 绑定，在订阅有效期内可在你同一 Apple ID 登录的设备上使用；</li>
+          <li>免费功能与付费功能的具体范围，以应用内页面实际展示为准。</li>
+        </ul>
+
+        <h3>四、管理与取消订阅</h3>
+        <ul>
+          <li>你可以在 iPhone/iPad 的系统「<strong>设置 → 你的 Apple ID（顶部头像）→ 订阅</strong>」中查看、管理或取消订阅；</li>
+          <li>取消后，当前计费周期结束前你仍可继续使用已订阅权益，周期结束后不再续订与扣费；</li>
+          <li>取消操作需在下一个扣费日前至少 24 小时完成，否则系统可能已自动续订；</li>
+          <li><strong>仅卸载应用或删除应用不会取消订阅</strong>，请务必通过上述系统订阅管理路径取消。</li>
+        </ul>
+
+        <h3>五、恢复购买</h3>
+        <ul>
+          <li>更换设备、重装应用或登录同一 Apple ID 后，可在应用内「我的 → 订阅 → 恢复购买」找回已购方案；</li>
+          <li>如恢复购买后权益仍未生效，请确认你登录的 Apple ID 与购买时一致，或通过下方邮箱联系我们协助排查。</li>
+        </ul>
+
+        <h3>六、退款说明</h3>
+        <ul>
+          <li>应用内购买由 Apple 通过 App Store 处理，<strong>退款事宜由 Apple 依据其退款政策审核与处理</strong>，开发者无权直接为你办理退款；</li>
+          <li>如需申请退款，可访问 Apple 官方退款页面：<a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">https://reportaproblem.apple.com</a>；</li>
+          <li>除法律另有规定外，已完成的购买不支持由开发者直接退款。</li>
+        </ul>
+
+        <h3>七、价格变动与条款更新</h3>
+        <ul>
+          <li>我们可能根据运营情况调整订阅价格或方案内容，调整前将按 App Store 规则通过系统通知等方式告知；价格调整不影响你已购买的永久买断权益；</li>
+          <li>我们可能适时更新本订阅条款，更新后将在本页面及应用内公布，继续使用或续订即视为接受更新后的条款。</li>
+        </ul>
+
+        <h3>八、使用条款（EULA）与冲突处理</h3>
+        <ul>
+          <li>本订阅同时受 Apple 标准最终用户许可协议（EULA）约束，完整内容请见：<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>；</li>
+          <li>本订阅条款与应用内展示内容不一致的，以 App Store 购买页面及应用内展示为准；涉及 Apple 平台规则的，以 Apple 的规则为准。</li>
+        </ul>
+
+        <h3>九、联系我们</h3>
+        <p>如你对订阅、扣费、恢复购买或本条款有任何疑问，请通过邮箱联系我们：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>，我们将在收到反馈后 15 个工作日内回复。</p>
+      </article>
+    </section>
+
+    <!-- ======================= 使用条款 EULA ======================= -->
+    <section class="panel" id="eula" role="tabpanel" aria-labelledby="tab-eula">
+      <article class="doc">
+        <div class="doc-head">
+          <h2>使用条款（EULA）</h2>
+          <div class="meta">
+            <span class="pill">更新日期：2025 年 12 月 29 日</span>
+            <span class="pill blue">Apple 标准最终用户许可协议</span>
+          </div>
+        </div>
+
+        <p class="lead">你通过 App Store 获取和使用「用药助手」时，除本应用「用户协议」「隐私政策」「订阅条款」外，还同时适用 Apple 提供的标准最终用户许可协议（Standard End User License Agreement，简称 EULA）。</p>
+
+        <div class="linkcard">
+          <div class="t">Apple 官方完整条款（请以官方页面最新内容为准）</div>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>
+          <div><a class="btn-link" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">查看 Apple 官方 EULA ↗</a></div>
+        </div>
+
+        <h3>EULA 要点提示</h3>
+        <div class="note">以下内容仅为便于你理解而作的要点提示，<b>并非官方中文译本</b>，不构成对 Apple 官方条款的修改或替代。若以下提示与 Apple 官方英文条款不一致，一律以 Apple 官方页面为准。</div>
+        <ul>
+          <li><strong>许可范围</strong>：Apple 授予你一项有限的、非排他的、不可转让的许可，允许你在本人拥有或控制的 Apple 品牌设备上，按 App Store 使用规则使用本应用；</li>
+          <li><strong>使用限制</strong>：你不得复制、反向工程、反编译、修改、出租、出借、分发、转许可本应用，不得删除或篡改应用中的版权、商标等权利声明；</li>
+          <li><strong>维护与支持</strong>：Apple 无义务为本应用提供维护或技术支持；如需支持，可通过本应用内「联系支持」或邮箱与我们联系；</li>
+          <li><strong>保证与退款</strong>：除 Apple 明示的保证外，本应用按“现状”提供；如应用无法正常使用，你可在 Apple 规定的期限内向 Apple 申请退款（具体以 Apple 政策为准）；</li>
+          <li><strong>产品责任与索赔</strong>：因本应用或你使用本应用产生的产品责任、合规或第三方索赔，由开发者而非 Apple 负责处理；</li>
+          <li><strong>知识产权</strong>：若第三方主张本应用侵犯其知识产权，由开发者而非 Apple 负责处理相关主张；</li>
+          <li><strong>法律合规与出口管制</strong>：你应遵守适用的法律法规及出口管制规定，不得将本应用用于被禁止的用途；</li>
+          <li><strong>第三方服务</strong>：使用本应用涉及的第三方服务（如 Apple App Store 内购）时，适用其各自的条款；</li>
+          <li><strong>第三方受益人</strong>：Apple 为本 EULA 的第三方受益人，有权作为第三方受益人对本 EULA 向你主张权利。</li>
+        </ul>
+
+        <h3>与本应用其他条款的关系</h3>
+        <ul>
+          <li>本应用「用户协议」「隐私政策」「订阅条款」与 Apple 标准 EULA 同时适用；</li>
+          <li>涉及本应用自身功能、数据与订阅方案的约定，适用本页面「用户协议」「订阅条款」「隐私政策」；</li>
+          <li>涉及 Apple 平台许可、App Store 购买与退款规则的，以 Apple 的相关规则为准。</li>
+        </ul>
+
+        <h3>联系我们</h3>
+        <p>如你对本应用或本条款有任何疑问，欢迎通过邮箱联系我们：<a href="mailto:1171714214@qq.com">1171714214@qq.com</a>。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="flinks">
+      <a href="https://huiming2026.github.io/privacy/yongyaojilu.html" target="_blank" rel="noopener">隐私政策</a>
+      <span>·</span>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">使用条款（EULA）</a>
+      <span>·</span>
+      <a class="mail" href="mailto:1171714214@qq.com">1171714214@qq.com</a>
+    </div>
+    <div>© 2025 用药助手 · 保留所有权利</div>
+    <div>本应用为健康管理工具，不能替代专业医疗诊断与医嘱。</div>
+  </footer>
+</div>
+
+<button class="totop" id="totop" aria-label="回到顶部" title="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var ids = panels.map(function (p) { return p.id; });
+
+  function activate(id, updateHash, scrollTop) {
+    if (ids.indexOf(id) === -1) id = 'privacy';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle('on', p.id === id);
+    });
+    if (updateHash && window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + id);
+    }
+    if (scrollTop) {
+      var top = 0;
+      try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+      catch (e) { window.scrollTo(0, top); }
+    }
+  }
+
+  tabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () {
+      activate(t.getAttribute('data-tab'), true, true);
+    });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        tabs[next].focus();
+        activate(tabs[next].getAttribute('data-tab'), true, false);
+      }
+    });
+  });
+
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    activate(h || 'privacy', false, false);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // 回到顶部按钮
+  var btn = document.getElementById('totop');
+  function onScroll() {
+    if (window.scrollY > 360) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener('click', function () {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  });
+})();
+</script>
+</body>
+</html>
